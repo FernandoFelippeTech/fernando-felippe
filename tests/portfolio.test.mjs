@@ -87,6 +87,18 @@ test('projects presents EuropaTrack with its screenshot and public repository', 
   assert.doesNotMatch(html, /Lexora|Talentos Barbearia|<section id="process"/);
 });
 
+test('projects presents StudyFlow with its dashboard preview and public repository', () => {
+  const html = read('index.html');
+  const projects = html.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const card = [...projects.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)]
+    .find(([content]) => content.includes('<h3>StudyFlow</h3>'))?.[0] ?? '';
+  assert.match(card, /src="images\/studyflow\.png"[^>]+alt="[^"]+"/);
+  assert.match(card, /href="https:\/\/github\.com\/FernandoFelippeTech\/StudyFlow"/);
+  assert.match(card, /data-terminal-text="Python · FastAPI · React · SQLite · FSRS"/);
+  assert.match(card, /Captura com dados de demonstração/);
+  assert.equal(existsSync(resolve(projectRoot, 'images/studyflow.png')), true);
+});
+
 test('verified contact channels and footer positioning remain', () => {
   const html = read('index.html');
   for (const href of ['mailto:fernandofelippe2018@gmail.com', 'https://www.linkedin.com/in/fernando-felippe', 'https://github.com/FernandoFelippeTech', 'https://wa.me/5517991993731']) assert.ok(html.includes(`href="${href}"`));
@@ -268,7 +280,7 @@ test('project terminal types once after entering the viewport', async () => {
     setTimeout(callback) { timers.push(callback); return timers.length; },
     clearTimeout() {},
   };
-  const cleanup = initProjectTerminal({ querySelector: () => terminal }, win, { stepMs: 1 });
+  const cleanup = initProjectTerminal({ querySelectorAll: () => [terminal] }, win, { stepMs: 1 });
   assert.equal(output.textContent, '');
   observerCallback([{ target: terminal, isIntersecting: true }]);
   while (timers.length) timers.shift()();
@@ -280,16 +292,20 @@ test('project terminal types once after entering the viewport', async () => {
   cleanup();
 });
 
-test('project terminal reveals immediately without an intersection observer', async () => {
+test('each project terminal reveals immediately without an intersection observer', async () => {
   const { initProjectTerminal } = await import('../js/project-terminal.js');
-  const output = element();
-  const cursor = element();
-  const terminal = element();
-  terminal.getAttribute = () => '// novos projetos em breve';
-  terminal.querySelector = (selector) => selector === '[data-terminal-output]' ? output : cursor;
-  initProjectTerminal({ querySelector: () => terminal }, {});
-  assert.equal(output.textContent, '// novos projetos em breve');
-  assert.equal(cursor.hidden, false);
+  const labels = ['React · Node.js', 'FastAPI · FSRS'];
+  const projects = labels.map((label) => {
+    const output = element();
+    const cursor = element();
+    const terminal = element();
+    terminal.getAttribute = () => label;
+    terminal.querySelector = (selector) => selector === '[data-terminal-output]' ? output : cursor;
+    return { output, cursor, terminal };
+  });
+  initProjectTerminal({ querySelectorAll: () => projects.map(({ terminal }) => terminal) }, {});
+  assert.deepEqual(projects.map(({ output }) => output.textContent), labels);
+  assert.ok(projects.every(({ cursor }) => cursor.hidden === false));
 });
 
 test('skills cards keep the exact approved content in compact technical compositions', () => {

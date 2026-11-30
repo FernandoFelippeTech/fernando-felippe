@@ -3,9 +3,13 @@ export function initProjectTerminal(
   windowRef = globalThis.window,
   { stepMs = 42 } = {},
 ) {
-  const terminal = documentRef?.querySelector?.('[data-terminal-text]');
-  if (!terminal) return undefined;
+  const terminals = documentRef?.querySelectorAll?.('[data-terminal-text]') ?? [];
+  if (!terminals.length) return undefined;
+  const cleanups = Array.from(terminals, (terminal) => initTerminal(terminal, windowRef, stepMs));
+  return () => cleanups.forEach((cleanup) => cleanup?.());
+}
 
+function initTerminal(terminal, windowRef, stepMs) {
   const output = terminal.querySelector?.('[data-terminal-output]');
   const cursor = terminal.querySelector?.('[data-terminal-cursor]');
   const text = terminal.getAttribute?.('data-terminal-text') ?? '';
