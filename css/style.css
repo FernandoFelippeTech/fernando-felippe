@@ -1,7 +1,7 @@
-@import url("./base.css");
-@import url("./components.css");
-@import url("./sections.css");
-@import url("./motion.css");
-@import url("./responsive.css");
-@import url("./projects.css");
-@import url("./scene-motion.css");
+@import url("./base.css?v=1061ef8ae0d9");
+@import url("./components.css?v=8897e35d7c55");
+@import url("./sections.css?v=c39b2f169345");
+@import url("./motion.css?v=e91f5353a0ef");
+@import url("./responsive.css?v=70ab327ff0d3");
+@import url("./projects.css?v=9095452d578e");
+@import url("./scene-motion.css?v=7a28edf9100e");

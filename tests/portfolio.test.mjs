@@ -132,7 +132,8 @@ test('progressive enhancement and accessibility hooks remain', () => {
 
 test('styles remain modular and responsive', () => {
   const files = ['base', 'components', 'sections', 'motion', 'responsive', 'projects', 'scene-motion'];
-  assert.equal(read('css/style.css').replace(/\r\n/g, '\n').trim(), files.map((file) => `@import url("./${file}.css");`).join('\n'));
+  const imports = [...read('css/style.css').matchAll(/@import url\("\.\/(.+?)\.css\?v=[a-f0-9]{12}"\);/g)];
+  assert.deepEqual(imports.map(match => match[1]), files);
   const css = files.map((file) => read(`css/${file}.css`)).join('\n');
   for (const bp of ['960px', '720px', '480px']) assert.match(css, new RegExp(`max-width:\\s*${bp}`));
   assert.match(css, /min-height:\s*(?:44|48)px/);
@@ -296,7 +297,7 @@ test('contact and footer use accessible inline SVG social links without icon lib
 
 test('project terminal module is present as a separate responsibility', () => {
   assert.equal(existsSync(resolve(projectRoot, 'js/project-terminal.js')), true);
-  assert.match(read('js/main.js'), /from ['"]\.\/project-terminal\.js['"]/);
+  assert.match(read('js/main.js'), /from ['"]\.\/project-terminal\.js\?v=[a-f0-9]{12}['"]/);
 });
 
 test('project terminal types once after entering the viewport', async () => {

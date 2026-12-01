@@ -69,4 +69,6 @@ Para conferir, passe o mouse pelo cartão do projeto ou toque na captura. Pelo t
 
 ## Publicação
 
+Após editar CSS ou JavaScript, execute `npm run assets:sync` e depois `npm run validate`. O primeiro comando atualiza os endereços dos arquivos alterados e de quem os importa. Assim, quem já visitou o site recebe as animações e os estilos da mesma versão ao carregar o HTML atualizado.
+
 O site é publicado como conteúdo estático pelo GitHub Pages a partir de `main` / raiz. Não existe build ou workflow de deploy no repositório. Todos os caminhos locais são relativos e compatíveis com GitHub Project Pages.

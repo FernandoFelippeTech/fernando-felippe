@@ -1,9 +1,9 @@
-import { initNavigation } from './navigation.js';
-import { initReveal } from './reveal.js';
-import { initTechnicalCanvas } from './technical-canvas.js';
-import { initProjectTerminal } from './project-terminal.js';
-import { initProjectCarousel } from './project-carousel.js';
-import { initProjectShowcases } from './project-showcase.js';
+import { initNavigation } from './navigation.js?v=24ad55d0d79c';
+import { initReveal } from './reveal.js?v=a5d711ecc32d';
+import { initTechnicalCanvas } from './technical-canvas.js?v=70987a552575';
+import { initProjectTerminal } from './project-terminal.js?v=9b76d1eb7ab3';
+import { initProjectCarousel } from './project-carousel.js?v=402353c1e76d';
+import { initProjectShowcases } from './project-showcase.js?v=2d378e6be345';
 
 function initCvDialog() {
   const dialog = document.getElementById('cv-dialog');

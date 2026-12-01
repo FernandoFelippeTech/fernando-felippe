@@ -1,4 +1,4 @@
-import { drawSectionField } from './scene-field.js';
+import { drawSectionField } from './scene-field.js?v=12a42ebfff5b';
 
 const MOBILE_BREAKPOINT = 720;
 const MOBILE_NODE_LIMIT = 18;
