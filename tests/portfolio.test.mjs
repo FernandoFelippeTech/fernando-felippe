@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -58,8 +59,8 @@ test('navigation exposes five sections and a required relative CV', () => {
     assert.match(html, new RegExp(`href="#${id}"`));
   }
   assert.doesNotMatch(html, /href="#process"|<section id="process"/);
-  assert.match(html, /href="docs\/Fernando-Felippe-CV\.pdf"[^>]*download/);
-  assert.doesNotMatch(html, /Fernando-Felippe-CV\.pdf"[^>]*data-optional-file/);
+  assert.match(html, /href="docs\/Fernando-Felippe-CV\.pdf\?v=[a-f0-9]+"[^>]*download/);
+  assert.doesNotMatch(html, /Fernando-Felippe-CV\.pdf[^"]*"[^>]*data-optional-file/);
   assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
 });
 
@@ -74,11 +75,14 @@ test('desktop and mobile open the CV preview with a separate PDF download', () =
   const html = read('index.html');
   assert.equal((html.match(/data-open-cv\b/g) ?? []).length, 2);
   const dialog = html.match(/<dialog id="cv-dialog"[\s\S]*?<\/dialog>/)?.[0] ?? '';
+  const revision = createHash('sha256').update(readFileSync(resolve(projectRoot, 'docs/Fernando-Felippe-CV.pdf'))).digest('hex').slice(0, 12);
   assert.match(dialog, /aria-labelledby="cv-title"/);
-  assert.match(dialog, /href="docs\/Fernando-Felippe-CV\.pdf" download>Baixar CV/);
+  assert.equal(html.split(`href="docs/Fernando-Felippe-CV.pdf?v=${revision}"`).length - 1, 3);
+  assert.match(dialog, /download="Fernando-Felippe-CV\.pdf">Baixar CV/);
   assert.match(dialog, /method="dialog"/);
   assert.match(dialog, /data-cv-pages/);
-  assert.match(dialog, /src="docs\/Fernando-Felippe-CV\.svg"[^>]*alt="[^"]*StudyFlow/);
+  assert.ok(dialog.includes(`src="docs/Fernando-Felippe-CV.svg?v=${revision}"`));
+  assert.match(dialog, /alt="[^"]*StudyFlow/);
   assert.equal(existsSync(resolve(projectRoot, 'docs/Fernando-Felippe-CV.svg')), true);
 });
 

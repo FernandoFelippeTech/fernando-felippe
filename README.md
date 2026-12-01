@@ -48,7 +48,7 @@ No Windows com política restritiva do PowerShell, use `npm.cmd test` e `npm.cmd
 
 ## Currículo
 
-“Visualizar CV” abre a prévia do currículo. Dentro da janela, “Baixar CV” baixa o [PDF original](docs/Fernando-Felippe-CV.pdf). Ao atualizar o PDF, gere novamente a [prévia vetorial](docs/Fernando-Felippe-CV.svg) a partir da mesma página.
+“Visualizar CV” abre a prévia do currículo. Dentro da janela, “Baixar CV” baixa o [PDF original](docs/Fernando-Felippe-CV.pdf). Ao atualizar o PDF, gere novamente a [prévia vetorial](docs/Fernando-Felippe-CV.svg) a partir da mesma página. Use os primeiros 12 caracteres do SHA-256 do novo PDF no parâmetro `v` dos quatro endereços do currículo em `index.html` para que o navegador carregue a revisão publicada.
 
 ## Publicação
 
