@@ -243,7 +243,7 @@ test('all current index references resolve', async () => {
 test('hero reserves space for the featured projects without the code panel or legacy actions', () => {
   const html = read('index.html');
   const hero = html.match(/<section id="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(hero, /data-project-carousel/);
+  assert.match(hero, /<h2[^>]*id="featured-projects-heading">Meus projetos<\/h2>\s*<div data-project-carousel aria-labelledby="featured-projects-heading"/);
   assert.match(hero, /href="#projects">Ver todos os projetos/);
   assert.doesNotMatch(hero, /solution\.py|code-system|Ver projetos<|Entrar em contato|&gt;_/);
   assert.match(html, /id="europatrack"[^>]*data-featured="/);

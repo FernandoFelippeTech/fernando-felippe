@@ -10,7 +10,6 @@ export function initProjectCarousel(root, projects) {
   stage.className = 'featured-stage';
   root.setAttribute('role', 'region');
   root.setAttribute('aria-roledescription', 'carrossel');
-  root.setAttribute('aria-label', 'Projetos em destaque');
 
   const slides = featured.map((project) => {
     const name = project.querySelector('h3').textContent;
