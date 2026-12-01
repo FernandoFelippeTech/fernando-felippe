@@ -131,8 +131,9 @@ test('progressive enhancement and accessibility hooks remain', () => {
 });
 
 test('styles remain modular and responsive', () => {
-  assert.equal(read('css/style.css').replace(/\r\n/g, '\n').trim(), ['@import url("./base.css");', '@import url("./components.css");', '@import url("./sections.css");', '@import url("./motion.css");', '@import url("./responsive.css");'].join('\n'));
-  const css = ['base.css', 'components.css', 'sections.css', 'motion.css', 'responsive.css'].map((file) => read(`css/${file}`)).join('\n');
+  const files = ['base', 'components', 'sections', 'motion', 'responsive', 'projects'];
+  assert.equal(read('css/style.css').replace(/\r\n/g, '\n').trim(), files.map((file) => `@import url("./${file}.css");`).join('\n'));
+  const css = files.map((file) => read(`css/${file}.css`)).join('\n');
   for (const bp of ['960px', '720px', '480px']) assert.match(css, new RegExp(`max-width:\\s*${bp}`));
   assert.match(css, /min-height:\s*(?:44|48)px/);
   assert.match(css, /overflow-x:\s*(?:clip|hidden)/);
@@ -239,15 +240,32 @@ test('all current index references resolve', async () => {
   assert.deepEqual(validateLocalLinks(read('index.html'), projectRoot), []);
 });
 
-test('hero uses the approved abstract code panel without the rejected AI engine diagram', () => {
+test('hero reserves space for the featured projects without the code panel or legacy actions', () => {
   const html = read('index.html');
   const hero = html.match(/<section id="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(hero, /class="code-system"/);
-  assert.match(hero, /class="code-window"/);
-  assert.match(hero, /build_solutions/);
-  assert.match(hero, /DataPipeline/);
-  assert.match(html, /Transformando código em impacto real/);
-  assert.doesNotMatch(hero, />AI<|>ENGINE<|INPUT \/ DATA|MODEL \/ 01|OUTPUT \/ API|system-orbit/);
+  assert.match(hero, /data-project-carousel/);
+  assert.match(hero, /href="#projects">Ver todos os projetos/);
+  assert.doesNotMatch(hero, /solution\.py|code-system|Ver projetos<|Entrar em contato|&gt;_/);
+  assert.match(html, /id="europatrack"[^>]*data-featured="/);
+  assert.match(html, /id="studyflow"[^>]*data-featured="/);
+});
+
+test('project demo scenes reference distinct local WebP images without preloading them', () => {
+  const html = read('index.html');
+  for (const [id, count] of [['europatrack', 2], ['studyflow', 3]]) {
+    const card = html.match(new RegExp(`<article id="${id}"[\\s\\S]*?</article>`))?.[0] ?? '';
+    const cover = readFileSync(resolve(projectRoot, `images/${id}.webp`));
+    assert.ok(card.includes(`srcset="images/${id}.webp" type="image/webp"`));
+    assert.ok(cover.length < readFileSync(resolve(projectRoot, `images/${id}.png`)).length);
+    const scenes = card.match(/<ol hidden data-demo-scenes[\s\S]*?<\/ol>/)?.[0] ?? '';
+    const files = [...scenes.matchAll(/data-image="(images\/demos\/[^"]+\.webp)">[^<]+/g)].map((match) => match[1]);
+    assert.equal(new Set(files).size, count);
+    for (const file of files) {
+      const bytes = readFileSync(resolve(projectRoot, file));
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+      assert.doesNotMatch(html, new RegExp(`(?:src|href)="${file}"`));
+    }
+  }
 });
 
 test('about uses compact unnumbered summaries while preserving skills cards', () => {

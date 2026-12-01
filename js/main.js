@@ -2,6 +2,8 @@ import { initNavigation } from './navigation.js';
 import { initReveal } from './reveal.js';
 import { initTechnicalCanvas } from './technical-canvas.js';
 import { initProjectTerminal } from './project-terminal.js';
+import { initProjectCarousel } from './project-carousel.js';
+import { initProjectShowcases } from './project-showcase.js';
 
 function initCvDialog() {
   const dialog = document.getElementById('cv-dialog');
@@ -73,4 +75,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initProjectTerminal();
   initCardLighting();
   initCvDialog();
+  const projects = document.querySelectorAll('#projects .project-card[id]');
+  initProjectCarousel(document.querySelector('[data-project-carousel]'), projects);
+  initProjectShowcases(projects);
 }

@@ -19,8 +19,8 @@ O projeto não possui dependências de produção nem etapa de build:
 .
 ├── index.html                    # Conteúdo e estrutura da página
 ├── css/                          # Base, componentes, seções, movimento e responsividade
-├── js/                           # Navegação, reveals e Canvas técnico
-├── images/                       # Foto e monograma SVG
+├── js/                           # Navegação, animações, carrossel e demonstrações
+├── images/                       # Foto, monograma e capturas dos projetos
 ├── docs/                         # Decisões de design e currículo em PDF
 ├── scripts/check-local-links.mjs # Validador de arquivos e âncoras locais
 ├── tests/portfolio.test.mjs      # Contrato automatizado do portfólio
@@ -45,6 +45,23 @@ npm run validate
 ```
 
 No Windows com política restritiva do PowerShell, use `npm.cmd test` e `npm.cmd run validate`.
+
+## Cadastrar projetos e demonstrações
+
+Na seção `#projects` de `index.html`, adicione um `article.project-card` com ID único, título em `h3`, descrição, tecnologias, link e uma `figure.project-preview`. A primeira imagem da figura é a captura de capa. Para incluir o projeto no carrossel, coloque uma descrição de 8 a 15 palavras em `data-featured` no artigo. O carrossel reaproveita o título, a capa e o ID desse artigo.
+
+Para acrescentar uma demonstração, inclua uma lista oculta na figura. Cada item contém uma captura real e o nome da etapa. Padronize capa e capturas em 1280 × 760 ou na mesma proporção, com a interface legível. Prefira WebP e dados públicos ou de um ambiente isolado de demonstração.
+
+```html
+<ol hidden data-demo-scenes data-opening="Visão geral">
+  <li data-image="images/demos/projeto-modulo.webp">Nome do módulo</li>
+  <li data-image="images/demos/projeto-resultado.webp">Nome da etapa final</li>
+</ol>
+```
+
+A capa inicia a sequência e cada etapa fica visível por 3,2 segundos. Duas ou três capturas extras dão cerca de 10 a 13 segundos. As imagens adicionais carregam ao ativar a primeira demonstração de cada projeto. Sem lista ou com falha em todas as imagens extras, a capa continua disponível.
+
+Para conferir, passe o mouse pelo cartão do projeto ou toque na captura. Pelo teclado, use Tab para focar a captura e Enter ou Espaço para iniciar. Teste a rolagem para fora do cartão e a preferência de movimento reduzido, que desativa a rotação automática, o início por hover e as transições das demonstrações.
 
 ## Currículo
 

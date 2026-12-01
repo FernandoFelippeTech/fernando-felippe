@@ -94,30 +94,14 @@
         <div class="hero-copy" data-reveal>
           <p class="eyebrow">INTELIGÊNCIA ARTIFICIAL • ENGENHARIA DE SOFTWARE</p>
           <h1>Fernando Felippe</h1>
-          <p class="hero-role">Desenvolvedor<span class="terminal-cursor" aria-hidden="true"></span></p>
+          <p class="hero-role"><span class="hero-role-text">Desenvolvedor</span><span class="terminal-cursor" aria-hidden="true"></span></p>
           <p class="hero-stack">Python • LLMs • RAG • Agentes de IA • APIs • SQL</p>
           <p class="hero-statement">Código que <strong>resolve problemas</strong>.<br>Inteligência que <strong>gera impacto</strong>.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Ver projetos</a>
-            <a class="button button-secondary" href="#contact">Entrar em contato</a>
-          </div>
         </div>
 
-        <div class="code-system" aria-hidden="true" data-reveal>
-          <span class="code-prompt">&gt;_</span>
-          <div class="code-grid"></div>
-          <span class="code-node code-node-a"></span><span class="code-node code-node-b"></span><span class="code-node code-node-c"></span><span class="code-node code-node-d"></span>
-          <span class="data-flow data-flow-a"></span><span class="data-flow data-flow-b"></span><span class="data-flow data-flow-c"></span>
-          <div class="code-window">
-            <div class="code-window-bar"><span></span><span></span><span></span><small>solution.py</small></div>
-            <pre><code><span class="code-key">def</span> <span class="code-call">build_solutions</span>(data):
-    model = Intelligence()
-    context = DataPipeline(data)
-    agent = Agent(model, context)
-    <span class="code-key">return</span> agent.<span class="code-call">solve</span>()
-
-<span class="code-comment"># Transformando código em impacto real.</span></code></pre>
-          </div>
+        <div class="hero-featured" data-reveal>
+          <div data-project-carousel hidden></div>
+          <a class="button button-primary featured-cta" href="#projects">Ver todos os projetos <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <p class="hero-coordinate" aria-hidden="true">SYS.01 / BUILDING INTELLIGENCE</p>
@@ -182,7 +166,7 @@
     <section id="projects" class="projects-section">
       <div class="container">
         <h2 class="section-heading" data-reveal>Projetos</h2>
-        <article class="project-card system-card" data-reveal>
+        <article id="europatrack" class="project-card system-card" data-featured="Explore cursos e bolsas na Europa e planeje sua candidatura." data-reveal>
           <div class="project-copy">
             <h3>EuropaTrack</h3>
             <p>Aplicação local para encontrar cursos e bolsas na Europa, acompanhar editais e organizar candidaturas e custos.</p>
@@ -191,11 +175,18 @@
             <a class="button button-secondary" href="https://github.com/FernandoFelippeTech/EuropaTrack">Ver código no GitHub</a>
           </div>
           <figure class="project-preview">
-            <img src="images/europatrack.png" width="1280" height="760" loading="lazy" alt="Tela inicial do EuropaTrack com navegação para explorar cursos, bolsas e planejamento">
+            <picture>
+              <source srcset="images/europatrack.webp" type="image/webp">
+              <img src="images/europatrack.png" width="1280" height="760" loading="lazy" alt="Tela inicial do EuropaTrack com navegação para explorar cursos, bolsas e planejamento">
+            </picture>
             <figcaption>Captura com dados de demonstração.</figcaption>
+            <ol hidden data-demo-scenes data-opening="Visão geral por destino">
+              <li data-image="images/demos/europatrack-instituicoes.webp">Explorar instituições</li>
+              <li data-image="images/demos/europatrack-financas.webp">Planejamento financeiro</li>
+            </ol>
           </figure>
         </article>
-        <article id="studyflow" class="project-card system-card" data-reveal>
+        <article id="studyflow" class="project-card system-card" data-featured="Organize seus materiais e estude com flashcards, revisões e simulados." data-reveal>
           <div class="project-copy">
             <h3>StudyFlow</h3>
             <p>Aplicação local para organizar materiais, estudar com flashcards e simulados e acompanhar sessões de foco.</p>
@@ -204,8 +195,16 @@
             <a class="button button-secondary" href="https://github.com/FernandoFelippeTech/StudyFlow">Ver código no GitHub</a>
           </div>
           <figure class="project-preview">
-            <img src="images/studyflow.png" width="1280" height="760" loading="lazy" alt="Painel do StudyFlow com revisões pendentes, gráfico de atividade e agenda de estudos">
+            <picture>
+              <source srcset="images/studyflow.webp" type="image/webp">
+              <img src="images/studyflow.png" width="1280" height="760" loading="lazy" alt="Painel do StudyFlow com revisões pendentes, gráfico de atividade e agenda de estudos">
+            </picture>
             <figcaption>Captura com dados de demonstração.</figcaption>
+            <ol hidden data-demo-scenes data-opening="Painel de estudos">
+              <li data-image="images/demos/studyflow-biblioteca.webp">Biblioteca de materiais</li>
+              <li data-image="images/demos/studyflow-cartao.webp">Praticar com flashcards</li>
+              <li data-image="images/demos/studyflow-revisao.webp">Revelar e avaliar a resposta</li>
+            </ol>
           </figure>
         </article>
       </div>
