@@ -48,7 +48,7 @@ No Windows com política restritiva do PowerShell, use `npm.cmd test` e `npm.cmd
 
 ## Currículo
 
-O botão “Baixar CV” do portfólio permite baixar o [currículo de Fernando Felippe em PDF](docs/Fernando-Felippe-CV.pdf).
+“Visualizar CV” abre a prévia do currículo. Dentro da janela, “Baixar CV” baixa o [PDF original](docs/Fernando-Felippe-CV.pdf). Ao atualizar o PDF, gere novamente a [prévia vetorial](docs/Fernando-Felippe-CV.svg) a partir da mesma página.
 
 ## Publicação
 

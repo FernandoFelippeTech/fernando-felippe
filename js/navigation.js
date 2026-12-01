@@ -33,6 +33,7 @@ export function initNavigation(
     closeMenu();
   };
   const handleKeydown = (event) => {
+    if (event.target?.closest?.('dialog[open]')) return;
     if (event.key === 'Escape' && mobileMenu.classList.contains(OPEN_CLASS)) closeMenu();
   };
 

@@ -70,6 +70,18 @@ test('about preserves the portrait and accurately frames specialization', () => 
   for (const pillar of ['INTELIGÊNCIA ARTIFICIAL', 'DESENVOLVIMENTO DE SOFTWARE', 'DADOS']) assert.match(html, new RegExp(pillar));
 });
 
+test('desktop and mobile open the CV preview with a separate PDF download', () => {
+  const html = read('index.html');
+  assert.equal((html.match(/data-open-cv\b/g) ?? []).length, 2);
+  const dialog = html.match(/<dialog id="cv-dialog"[\s\S]*?<\/dialog>/)?.[0] ?? '';
+  assert.match(dialog, /aria-labelledby="cv-title"/);
+  assert.match(dialog, /href="docs\/Fernando-Felippe-CV\.pdf" download>Baixar CV/);
+  assert.match(dialog, /method="dialog"/);
+  assert.match(dialog, /data-cv-pages/);
+  assert.match(dialog, /src="docs\/Fernando-Felippe-CV\.svg"[^>]*alt="[^"]*StudyFlow/);
+  assert.equal(existsSync(resolve(projectRoot, 'docs/Fernando-Felippe-CV.svg')), true);
+});
+
 test('skills expose focus areas without proficiency claims', () => {
   const html = read('index.html');
   for (const group of ['AI ENGINEERING', 'BACKEND &amp; APIs', 'DADOS', 'SOFTWARE ENGINEERING']) assert.match(html, new RegExp(group));
@@ -132,6 +144,8 @@ test('navigation keeps mobile state, label, and focus synchronized', async () =>
   toggle.emit('click');
   assert.equal(menu.classList.contains('is-open'), true);
   assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  doc.emit('keydown', { key: 'Escape', target: { closest: (selector) => selector === 'dialog[open]' ? {} : null } });
+  assert.equal(menu.classList.contains('is-open'), true);
   doc.emit('keydown', { key: 'Escape' });
   assert.equal(menu.classList.contains('is-open'), false);
   assert.equal(toggle.getAttribute('aria-label'), 'Abrir menu');

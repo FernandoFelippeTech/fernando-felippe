@@ -3,6 +3,24 @@ import { initReveal } from './reveal.js';
 import { initTechnicalCanvas } from './technical-canvas.js';
 import { initProjectTerminal } from './project-terminal.js';
 
+function initCvDialog() {
+  const dialog = document.getElementById('cv-dialog');
+  if (typeof dialog?.showModal !== 'function') return;
+
+  const pages = dialog.querySelector('[data-cv-pages]');
+  document.querySelectorAll('[data-open-cv]').forEach((link) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', dialog.id);
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (dialog.open) return;
+      dialog.showModal();
+      pages.scrollTop = 0;
+    });
+  });
+}
+
 export function initCardLighting(
   documentRef = globalThis.document,
   windowRef = globalThis.window,
@@ -54,4 +72,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initTechnicalCanvas();
   initProjectTerminal();
   initCardLighting();
+  initCvDialog();
 }

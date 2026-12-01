@@ -71,7 +71,7 @@
         <a class="nav-link" href="#contact">Contato</a>
       </nav>
 
-      <a class="cv-link desktop-cv" href="docs/Fernando-Felippe-CV.pdf" download>Baixar CV <span aria-hidden="true">↓</span></a>
+      <a class="cv-link desktop-cv" href="docs/Fernando-Felippe-CV.pdf" data-open-cv>Visualizar CV</a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
@@ -84,7 +84,7 @@
       <a class="mobile-link" href="#skills">Competências</a>
       <a class="mobile-link" href="#projects">Projetos</a>
       <a class="mobile-link" href="#contact">Contato</a>
-      <a class="mobile-cv" href="docs/Fernando-Felippe-CV.pdf" download>Baixar CV <span aria-hidden="true">↓</span></a>
+      <a class="mobile-cv" href="docs/Fernando-Felippe-CV.pdf" data-open-cv>Visualizar CV</a>
     </nav>
   </header>
 
@@ -235,6 +235,21 @@
       <div class="footer-social"><a href="https://www.linkedin.com/in/fernando-felippe" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/></svg></a><a href="https://github.com/FernandoFelippeTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-3.5c.1-1-.3-1.8-.8-2.3 3-.3 6.1-1.5 6.1-6.7A5.2 5.2 0 0 0 19 4.9 4.8 4.8 0 0 0 18.9 1S17.8.7 15 2.4a13.4 13.4 0 0 0-6 0C6.2.7 5.1 1 5.1 1A4.8 4.8 0 0 0 5 4.9a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7-.4.4-.7 1-.8 1.8M9 21v-4"/></svg></a></div>
     </div>
   </footer>
+
+  <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-title">
+    <div class="cv-dialog-header">
+      <h2 id="cv-title">Currículo</h2>
+      <div class="cv-dialog-actions">
+        <a class="cv-link" href="docs/Fernando-Felippe-CV.pdf" download>Baixar CV</a>
+        <form method="dialog">
+          <button class="cv-close" type="submit" aria-label="Fechar currículo" autofocus>×</button>
+        </form>
+      </div>
+    </div>
+    <div class="cv-pages" data-cv-pages tabindex="0" role="region" aria-label="Páginas do currículo">
+      <img src="docs/Fernando-Felippe-CV.svg" width="595" height="842" loading="lazy" alt="Currículo completo de Fernando Felippe, incluindo os projetos EuropaTrack e StudyFlow. O PDF contém o texto selecionável e os links.">
+    </div>
+  </dialog>
 
   <script type="module" src="js/main.js"></script>
 </body>
