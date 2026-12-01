@@ -131,7 +131,7 @@ test('progressive enhancement and accessibility hooks remain', () => {
 });
 
 test('styles remain modular and responsive', () => {
-  const files = ['base', 'components', 'sections', 'motion', 'responsive', 'projects'];
+  const files = ['base', 'components', 'sections', 'motion', 'responsive', 'projects', 'scene-motion'];
   assert.equal(read('css/style.css').replace(/\r\n/g, '\n').trim(), files.map((file) => `@import url("./${file}.css");`).join('\n'));
   const css = files.map((file) => read(`css/${file}.css`)).join('\n');
   for (const bp of ['960px', '720px', '480px']) assert.match(css, new RegExp(`max-width:\\s*${bp}`));
@@ -178,7 +178,7 @@ test('intro waits for a visible tab and releases the hero even if animationend i
   const intro = element();
   const root = element();
   const doc = eventTarget({ hidden: true, documentElement: root, getElementById: () => intro });
-  const motion = eventTarget({ matches: true });
+  const motion = eventTarget({ matches: false });
   let timeout;
   runInNewContext(script, {
     document: doc, window: { matchMedia: () => motion },
@@ -195,12 +195,18 @@ test('intro waits for a visible tab and releases the hero even if animationend i
   assert.equal(root.classList.contains('intro-active'), false);
 });
 
-test('canvas initializes when the browser requests reduced motion', async () => {
+test('reduced motion draws the canvas once and only redraws on viewport changes', async () => {
   const { initTechnicalCanvas } = await import('../js/technical-canvas.js');
   const fixture = canvasFixture();
   fixture.windowRef.matchMedia = () => ({ matches: true });
   const cleanup = initTechnicalCanvas(fixture.documentRef, fixture.windowRef);
   assert.ok(fixture.animationFrames.size > 0);
+  fixture.runFrame();
+  assert.equal(fixture.animationFrames.size, 0);
+  fixture.windowRef.emit('scroll');
+  assert.equal(fixture.animationFrames.size, 1);
+  fixture.runFrame();
+  assert.equal(fixture.animationFrames.size, 0);
   cleanup();
 });
 

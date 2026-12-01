@@ -45,6 +45,7 @@ export function initProjectShowcases(projects) {
     let version = 0;
     let sceneIndex = 0;
     let playingByHover = false;
+    let pressedWith;
     let shownImage;
 
     function loadScenes() {
@@ -118,8 +119,13 @@ export function initProjectShowcases(projects) {
     project.addEventListener('pointerleave', () => {
       if (active === player && playingByHover) stop();
     });
+    // WebKit can dispatch a mouse click after a touch pointerup.
+    toggle.addEventListener('pointerdown', (event) => { pressedWith = event.pointerType; });
+    toggle.addEventListener('pointercancel', () => { pressedWith = undefined; });
     toggle.addEventListener('click', (event) => {
-      if (event.pointerType === 'mouse' && !reducedMotion.matches) return;
+      const input = event.detail === 0 ? 'keyboard' : pressedWith || event.pointerType;
+      pressedWith = undefined;
+      if (input === 'mouse' && !reducedMotion.matches) return;
       if (active === player) stop();
       else void start(false);
     });

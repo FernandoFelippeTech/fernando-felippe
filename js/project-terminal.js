@@ -17,6 +17,7 @@ function initTerminal(terminal, windowRef, stepMs) {
 
   const setTimer = windowRef?.setTimeout?.bind(windowRef) ?? globalThis.setTimeout;
   const clearTimer = windowRef?.clearTimeout?.bind(windowRef) ?? globalThis.clearTimeout;
+  const reduced = windowRef?.matchMedia?.('(prefers-reduced-motion: reduce)');
   let observer;
   let timerId;
   let started = false;
@@ -50,7 +51,7 @@ function initTerminal(terminal, windowRef, stepMs) {
     timerId = setTimer(typeNext, stepMs);
   };
 
-  if (typeof windowRef?.IntersectionObserver !== 'function') {
+  if (reduced?.matches || typeof windowRef?.IntersectionObserver !== 'function') {
     revealComplete();
     return () => revealComplete();
   }
@@ -62,9 +63,16 @@ function initTerminal(terminal, windowRef, stepMs) {
   }, { threshold: 0.35 });
   observer.observe(terminal);
 
-  return () => {
+  const finish = () => {
+    started = true;
     observer?.disconnect();
     if (timerId !== undefined) clearTimer(timerId);
     revealComplete();
+  };
+  const onMotionChange = () => { if (reduced.matches) finish(); };
+  reduced?.addEventListener?.('change', onMotionChange);
+  return () => {
+    reduced?.removeEventListener?.('change', onMotionChange);
+    finish();
   };
 }

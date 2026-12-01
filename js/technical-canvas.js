@@ -1,3 +1,5 @@
+import { drawSectionField } from './scene-field.js';
+
 const MOBILE_BREAKPOINT = 720;
 const MOBILE_NODE_LIMIT = 18;
 const DESKTOP_NODE_LIMIT = 42;
@@ -43,6 +45,11 @@ export function initTechnicalCanvas(
   const setTimer = windowRef.setTimeout?.bind(windowRef) ?? globalThis.setTimeout;
   const clearTimer = windowRef.clearTimeout?.bind(windowRef) ?? globalThis.clearTimeout;
   const finePointer = windowRef.matchMedia?.('(hover: hover) and (pointer: fine)').matches === true;
+  const reduced = windowRef.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const sections = [...(documentRef.querySelectorAll?.('main > section[id]') ?? [])];
+  let ranges = [];
+  let previousTime;
+  let elapsed = 0;
   let frameId;
   let resizeTimer;
   let width = 1;
@@ -60,6 +67,13 @@ export function initTechnicalCanvas(
     pointer.targetY = height / 2;
   };
 
+  const measureSections = () => {
+    ranges = sections.map(section => {
+      const { top, bottom } = section.getBoundingClientRect();
+      return { id: section.id, top: top + windowRef.scrollY, bottom: bottom + windowRef.scrollY };
+    });
+  };
+
   const resizeCanvas = () => {
     width = Math.max(1, Number(windowRef.innerWidth) || canvas.clientWidth || 1);
     height = Math.max(1, Number(windowRef.innerHeight) || canvas.clientHeight || 1);
@@ -72,16 +86,21 @@ export function initTechnicalCanvas(
     pointer.currentX = width / 2;
     pointer.currentY = height / 2;
     resetPointer();
+    measureSections();
   };
 
-  const drawNetwork = () => {
+  const drawNetwork = (delta) => {
     context.clearRect(0, 0, width, height);
     pointer.currentX += (pointer.targetX - pointer.currentX) * 0.045;
     pointer.currentY += (pointer.targetY - pointer.currentY) * 0.045;
+    drawSectionField(context, ranges, width, height, windowRef.scrollY || 0, elapsed, {
+      x: reduced?.matches ? 0 : (pointer.currentX / width - .5) * 2,
+      y: reduced?.matches ? 0 : (pointer.currentY / height - .5) * 2,
+    });
 
     for (const node of nodes) {
-      node.x += node.vx;
-      node.y += node.vy;
+      node.x += node.vx * delta * 60;
+      node.y += node.vy * delta * 60;
       if (node.x < 0 || node.x > width) node.vx *= -1;
       if (node.y < 0 || node.y > height) node.vy *= -1;
     }
@@ -114,10 +133,16 @@ export function initTechnicalCanvas(
     }
   };
 
-  const animate = () => {
+  const animate = (now) => {
     frameId = undefined;
-    drawNetwork();
-    if (!documentRef.hidden) frameId = requestFrame(animate);
+    const interval = previousTime === undefined ? 0 : now - previousTime;
+    if (previousTime === undefined || interval >= 32 || reduced?.matches) {
+      const delta = reduced?.matches ? 0 : Math.min(.1, interval / 1000);
+      elapsed += delta;
+      drawNetwork(delta);
+      previousTime = now;
+    }
+    if (!documentRef.hidden && !reduced?.matches) frameId = requestFrame(animate);
   };
 
   const startAnimation = () => {
@@ -125,6 +150,7 @@ export function initTechnicalCanvas(
   };
 
   const pauseAnimation = () => {
+    previousTime = undefined;
     if (frameId === undefined) return;
     cancelFrame(frameId);
     frameId = undefined;
@@ -140,17 +166,26 @@ export function initTechnicalCanvas(
     resizeTimer = setTimer(() => {
       resizeTimer = undefined;
       resizeCanvas();
+      startAnimation();
     }, RESIZE_DELAY_MS);
   };
 
   const handlePointerMove = (event) => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch' || reduced?.matches) return;
     const bounds = canvas.getBoundingClientRect();
     pointer.targetX = event.clientX - bounds.left;
     pointer.targetY = event.clientY - bounds.top;
   };
 
   resizeCanvas();
+  const layoutObserver = windowRef.ResizeObserver && new windowRef.ResizeObserver(() => {
+    measureSections();
+    startAnimation();
+  });
+  if (documentRef.body) layoutObserver?.observe(documentRef.body);
+  const onScroll = () => { if (reduced?.matches) startAnimation(); };
+  windowRef.addEventListener?.('scroll', onScroll, { passive: true });
+  reduced?.addEventListener?.('change', startAnimation);
   documentRef.addEventListener?.('visibilitychange', handleVisibility);
   windowRef.addEventListener?.('resize', handleResize);
   if (finePointer) {
@@ -161,6 +196,9 @@ export function initTechnicalCanvas(
 
   return () => {
     pauseAnimation();
+    layoutObserver?.disconnect();
+    reduced?.removeEventListener?.('change', startAnimation);
+    windowRef.removeEventListener?.('scroll', onScroll);
     if (resizeTimer !== undefined) clearTimer(resizeTimer);
     documentRef.removeEventListener?.('visibilitychange', handleVisibility);
     windowRef.removeEventListener?.('resize', handleResize);

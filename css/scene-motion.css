@@ -1,0 +1,226 @@
+/* Section lighting and the orbital signature use the same graphite and amber as the interface. */
+#technical-canvas { opacity: .89; }
+main > section {
+  --scene-play: paused;
+  --light-origin: 74% 44%;
+}
+main > section[id] {
+  background-image: radial-gradient(ellipse at var(--light-origin), rgba(203, 151, 70, .09), transparent 58%);
+}
+main > section.in-view { --scene-play: running; }
+html.tab-hidden main > section { --scene-play: paused; }
+.about-section { --light-origin: 18% 62%; }
+.skills-section { --light-origin: 87% 24%; }
+.projects-section { --light-origin: 83% 49%; }
+.contact-section {
+  --light-origin: 74% 43%;
+  background-color: rgba(12, 14, 17, .56);
+  border-top: 1px solid var(--color-line);
+}
+.contact-grid { align-items: center; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.contact-copy .section-heading { max-width: 14ch; }
+.contact-copy .section-heading span { display: block; color: #efbf74; }
+.contact-signature { display: grid; justify-items: center; gap: 1rem; min-width: 0; }
+.signature-emblem {
+  position: relative;
+  width: min(100%, 24rem);
+  aspect-ratio: 1.22;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  perspective: 720px;
+}
+.signature-emblem::before {
+  position: absolute;
+  inset: 5% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(245,166,35,.15), rgba(139,98,40,.04) 48%, transparent 70%);
+  content: "";
+}
+.signature-gimbal {
+  position: relative;
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  transform-style: preserve-3d;
+}
+.signature-mark {
+  width: 34%;
+  height: auto;
+  transform: translateZ(23px);
+  filter: drop-shadow(1px 2px 0 #807158) drop-shadow(0 8px 16px #0009);
+}
+.signature-dial, .signature-ring {
+  grid-area: 1 / 1;
+  position: absolute;
+  width: 77%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.signature-dial {
+  width: 70%;
+  border: 1px solid rgba(225, 190, 133, .36);
+  background: repeating-conic-gradient(from 15deg, rgba(229,200,151,.48) 0deg .45deg, transparent .45deg 7.5deg);
+  mask-image: radial-gradient(closest-side, transparent 96%, black 97%);
+  transform: rotateX(12deg) rotateY(-15deg);
+}
+.signature-ring {
+  border: 1px solid var(--rim, rgba(210, 187, 146, .63));
+  transform: rotateZ(var(--roll)) rotateX(var(--bank));
+}
+.ring-equator { --roll: -26deg; --bank: 51deg; --period: 8.4s; width: 96%; --rim: #c89752; }
+.ring-meridian { --roll: 52deg; --bank: 60deg; --period: 10.7s; width: 86%; }
+.ring-ecliptic { --roll: -68deg; --bank: 30deg; --period: 14.4s; width: 73%; --rim: #b8a38291; }
+.signature-ring i { position: absolute; inset: -1px; border-radius: inherit; }
+.signature-ring i::before {
+  position: absolute;
+  top: 50%; left: 0;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #ffd795;
+  box-shadow: 0 0 10px 2px #f5a62370;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+.ring-meridian i { rotate: 120deg; }
+.ring-ecliptic i { rotate: 235deg; }
+.contact-signature .social-actions {
+  width: min(100%, 22rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.5rem, 1vw, .9rem);
+}
+.contact-signature .social-actions a {
+  min-height: 52px;
+  border-radius: .35rem;
+  background: linear-gradient(140deg, #1c1c1b, #101115 72%);
+}
+
+@keyframes gimbal-drift {
+  from { transform: rotateX(-5deg) rotateY(-8deg) translateY(3px); }
+  to { transform: rotateX(6deg) rotateY(9deg) translateY(-4px); }
+}
+@keyframes satellite { to { transform: rotate(360deg); } }
+@keyframes mark-suspension {
+  from { transform: translate3d(-2px, 4px, 21px) rotateY(-7deg); }
+  to { transform: translate3d(2px, -5px, 35px) rotateY(8deg); }
+}
+@keyframes card-suspension {
+  from { translate: 0 3px; rotate: 0 1 .35 -2.2deg; }
+  to { translate: 0 -6px; rotate: 0 1 .35 2.2deg; }
+}
+@keyframes portrait-shutter {
+  from { clip-path: inset(0 0 100% 0); scale: 1.04; }
+  to { clip-path: inset(0); scale: 1; }
+}
+@keyframes bracket-breathe {
+  from { scale: .93; opacity: .58; }
+  to { scale: 1.08; opacity: 1; }
+}
+@keyframes signal {
+  0%, 14% { translate: -12px 0; opacity: .32; }
+  62% { translate: 6px 0; opacity: 1; }
+  100% { translate: 6px 13px; opacity: .32; }
+}
+@keyframes dock {
+  from { opacity: .18; transform: perspective(850px) translateY(22px) rotateX(12deg) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-rise {
+  from { clip-path: inset(0 0 100% 0); translate: 0 .22em; }
+  to { clip-path: inset(-.12em); translate: 0 0; }
+}
+@keyframes screen-arrival {
+  from { translate: 1.5% 12px; rotate: 0 1 .18 7deg; scale: .97; }
+  to { translate: 0 0; rotate: 0 1 .18 0deg; scale: 1; }
+}
+@keyframes veil { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature-gimbal { animation: gimbal-drift 6s ease-in-out infinite alternate; }
+  .signature-ring i { animation: satellite var(--period) linear infinite; }
+  .ring-meridian i { animation-direction: reverse; }
+  .signature-mark { animation: mark-suspension 4.4s ease-in-out infinite alternate; }
+  .signature-gimbal, .signature-ring i, .signature-mark { animation-play-state: var(--scene-play); }
+  .is-visible .signature-emblem { animation: dock 760ms cubic-bezier(.16,1,.3,1) both; }
+  .is-visible .social-actions a { animation: dock 520ms cubic-bezier(.16,1,.3,1) backwards; }
+  .social-actions a:nth-child(2) { animation-delay: 70ms; }
+  .social-actions a:nth-child(3) { animation-delay: 140ms; }
+  .social-actions a:nth-child(4) { animation-delay: 210ms; }
+  .social-actions svg { transition: transform 260ms ease; }
+  .social-actions a:is(:hover, :focus-visible) svg { transform: perspective(260px) translateZ(29px) rotateY(-14deg); }
+  .contact-signature .social-actions a:is(:hover, :focus-visible) {
+    color: var(--color-accent);
+    border-color: #ad823e;
+    transform: translateY(-4px);
+  }
+
+  .hero-copy.is-visible h1, .contact-copy.is-visible .section-heading span {
+    animation: line-rise 750ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  .intro-active .hero-copy h1 { animation: none; }
+  .featured-stage.has-ambient-motion .featured-card[data-position="front"] {
+    animation: card-suspension 4.8s ease-in-out infinite alternate;
+  }
+  .featured-stage:is(:hover, :focus-within) .featured-card[data-position="front"] { animation-play-state: paused; }
+  .about-portrait { transition: transform 480ms cubic-bezier(.22,1,.36,1), opacity 560ms ease; }
+  .about-portrait.is-visible img { animation: portrait-shutter 900ms cubic-bezier(.16,1,.3,1) both; }
+  .about-portrait.is-visible::before, .about-portrait.is-visible::after {
+    animation: bracket-breathe 3s ease-in-out infinite alternate;
+    animation-play-state: var(--scene-play);
+  }
+  .about-portrait::before { transform-origin: top left; }
+  .about-portrait::after { transform-origin: bottom right; }
+  .summary-item { transition: translate 300ms ease; }
+  .summary-item svg { transition: transform 360ms ease; }
+  .skill-group.is-visible .skill-microgrid i {
+    animation: signal 3.8s ease-in-out infinite alternate;
+    animation-play-state: var(--scene-play);
+  }
+  .skill-group.is-visible .skill-microgrid i:nth-child(even) { animation-direction: alternate-reverse; }
+  .skill-group.is-visible .skill-microgrid i:nth-child(3n) { animation-delay: -1.6s; }
+  .skill-icon, .skill-content, .skill-content li { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  .skill-group.is-visible { transition: transform 260ms ease-out, opacity 560ms ease, box-shadow 320ms ease; }
+  .reveal-enabled .skill-group:not(.is-visible) { transform: perspective(850px) translateY(28px) rotateX(12deg); }
+  .project-preview.has-showcase {
+    transform: perspective(1100px) rotateX(1deg) rotateY(-3deg);
+    box-shadow: 4px 5px 0 -1px #17191d, 4px 5px 0 #514737, 0 18px 32px #0005;
+  }
+  .project-card.is-visible .project-preview { animation: screen-arrival 820ms cubic-bezier(.16,1,.3,1) backwards; }
+  .project-preview.is-elevated {
+    transform: perspective(1100px) translate3d(0, -7px, 32px)
+      rotateX(calc(3deg + var(--tilt-x, 0deg))) rotateY(calc(-4deg + var(--tilt-y, 0deg))) scale(1.04);
+  }
+  .showcase-stage .showcase-scene {
+    clip-path: polygon(0 0, 0 0, -16% 100%, 0 100%);
+    transition: clip-path 630ms cubic-bezier(.22,1,.36,1), opacity 480ms ease, transform 670ms ease;
+  }
+  .showcase-stage .showcase-scene.is-current { clip-path: polygon(0 0, 116% 0, 100% 100%, 0 100%); }
+  .cv-dialog[open] { transform-origin: center 65%; animation: dock 420ms cubic-bezier(.2,.85,.2,1) both; }
+  .cv-dialog[open]::backdrop { animation: veil 320ms ease both; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-portrait.is-visible:hover { transform: perspective(900px) rotateX(2deg) rotateY(5deg) translateY(-4px); }
+  .summary-item:hover { translate: 0 -4px; }
+  .summary-item:hover svg { transform: perspective(320px) rotateY(-18deg) translateZ(10px); }
+  .skill-group.is-visible:hover {
+    transform: perspective(950px) translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    box-shadow: 0 14px 32px #0005;
+  }
+  .skill-group:hover .skill-icon { transform: perspective(350px) translateZ(20px) rotateY(var(--tilt-y, 0deg)); }
+  .skill-group:hover .skill-content { transform: translateY(-2px); }
+  .skill-content li:hover { transform: translateY(-3px); }
+}
+@media (max-width: 720px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .signature-emblem { width: min(76vw, 18rem); }
+  .contact-signature .social-actions { width: min(100%, 18rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .reveal-enabled [data-reveal], .reveal-enabled [data-reveal].is-visible {
+    animation: none; transition: none; opacity: 1; transform: none;
+  }
+  .section-heading::after, .is-visible .section-heading::after, .section-heading.is-visible::after {
+    animation: none; transform: none;
+  }
+  .terminal-cursor { animation: none; }
+}

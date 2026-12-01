@@ -40,12 +40,27 @@ export function initCardLighting(
 
     card.style.setProperty('--pointer-x', `${x.toFixed(2)}%`);
     card.style.setProperty('--pointer-y', `${y.toFixed(2)}%`);
+    card.style.setProperty('--tilt-x', `${((50 - y) * .09).toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${((x - 50) * .12).toFixed(2)}deg`);
   };
 
-  cards.forEach((card) => card.addEventListener('pointermove', handlePointerMove, { passive: true }));
+  const resetTilt = ({ currentTarget }) => {
+    for (const property of ['--pointer-x', '--pointer-y', '--tilt-x', '--tilt-y']) {
+      currentTarget.style.removeProperty(property);
+    }
+  };
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', handlePointerMove, { passive: true });
+    card.addEventListener('pointerleave', resetTilt);
+    card.addEventListener('pointercancel', resetTilt);
+  });
 
   return () => {
-    cards.forEach((card) => card.removeEventListener('pointermove', handlePointerMove));
+    cards.forEach((card) => {
+      card.removeEventListener('pointermove', handlePointerMove);
+      card.removeEventListener('pointerleave', resetTilt);
+      card.removeEventListener('pointercancel', resetTilt);
+    });
   };
 }
 
