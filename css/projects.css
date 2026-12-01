@@ -1,6 +1,6 @@
 /* Featured projects */
 .hero-featured { display: grid; min-width: 0; width: min(100%, 37rem); justify-self: end; justify-items: center; gap: .95rem; }
-.featured-heading { color: var(--color-accent); font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.featured-heading { color: var(--color-text); font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
 [data-project-carousel] { width: 100%; min-width: 0; }
 .featured-stage {
   position: relative;
