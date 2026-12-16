@@ -1,3 +1,5 @@
+import { t } from './i18n.js?v=0011993f7e93';
+
 const SCENE_DURATION = 3200;
 
 export function initProjectShowcases(projects) {
@@ -34,7 +36,7 @@ export function initProjectShowcases(projects) {
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'showcase-toggle';
-    toggle.setAttribute('aria-label', 'Demonstração de ' + name);
+    toggle.setAttribute('aria-label', t('js.demo', { name }));
     toggle.setAttribute('aria-pressed', 'false');
     poster.before(frame, stage);
     stage.append(poster, caption, toggle);
@@ -63,7 +65,7 @@ export function initProjectShowcases(projects) {
           return null;
         }
       })).then((loaded) => [
-        { label: list.dataset.opening || 'Visão geral' },
+        { label: list.dataset.opening || t('js.overview') },
         ...loaded.filter(Boolean),
       ]);
     }

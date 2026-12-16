@@ -1,4 +1,4 @@
-import { drawSectionField } from './scene-field.js?v=12a42ebfff5b';
+import { drawSignalField } from './scene-field.js?v=81fb8072a30b';
 
 const MOBILE_BREAKPOINT = 720;
 const MOBILE_NODE_LIMIT = 18;
@@ -6,9 +6,13 @@ const DESKTOP_NODE_LIMIT = 42;
 const MAX_PIXEL_RATIO = 1.5;
 const RESIZE_DELAY_MS = 140;
 const CONNECTION_DISTANCE = 165;
+const POINTER_DISTANCE = 190;
+const SCROLL_PARALLAX = .18;
 const GRAPHITE_LINE = 'rgba(129, 136, 150, 0.16)';
 const GRAPHITE_NODE = 'rgba(164, 171, 184, 0.42)';
 const AMBER_NODE = 'rgba(245, 166, 35, 0.76)';
+const AMBER_LINE = 'rgba(245, 166, 35, 0.34)';
+const SIGNAL = '#f4bf70';
 
 export function getCanvasProfile(viewportWidth, devicePixelRatio = 1) {
   const pixelRatio = Math.min(MAX_PIXEL_RATIO, Math.max(1, devicePixelRatio || 1));
@@ -27,8 +31,12 @@ function createNodes(count, width, height, random) {
     vy: (random() - 0.5) * 0.16,
     x: random() * width,
     y: random() * height,
+    px: 0,
+    py: 0,
   }));
 }
+
+const wrap = (value, size) => ((value % size) + size) % size;
 
 export function initTechnicalCanvas(
   documentRef = globalThis.document,
@@ -46,8 +54,6 @@ export function initTechnicalCanvas(
   const clearTimer = windowRef.clearTimeout?.bind(windowRef) ?? globalThis.clearTimeout;
   const finePointer = windowRef.matchMedia?.('(hover: hover) and (pointer: fine)').matches === true;
   const reduced = windowRef.matchMedia?.('(prefers-reduced-motion: reduce)');
-  const sections = [...(documentRef.querySelectorAll?.('main > section[id]') ?? [])];
-  let ranges = [];
   let previousTime;
   let elapsed = 0;
   let frameId;
@@ -56,22 +62,18 @@ export function initTechnicalCanvas(
   let height = 1;
   let nodes = [];
   const pointer = {
+    active: false,
     currentX: 0,
     currentY: 0,
+    strength: 0,
     targetX: 0,
     targetY: 0,
   };
 
   const resetPointer = () => {
+    pointer.active = false;
     pointer.targetX = width / 2;
     pointer.targetY = height / 2;
-  };
-
-  const measureSections = () => {
-    ranges = sections.map(section => {
-      const { top, bottom } = section.getBoundingClientRect();
-      return { id: section.id, top: top + windowRef.scrollY, bottom: bottom + windowRef.scrollY };
-    });
   };
 
   const resizeCanvas = () => {
@@ -86,47 +88,79 @@ export function initTechnicalCanvas(
     pointer.currentX = width / 2;
     pointer.currentY = height / 2;
     resetPointer();
-    measureSections();
   };
 
   const drawNetwork = (delta) => {
+    const still = reduced?.matches === true;
+    const scrollY = windowRef.scrollY || 0;
     context.clearRect(0, 0, width, height);
     pointer.currentX += (pointer.targetX - pointer.currentX) * 0.045;
     pointer.currentY += (pointer.targetY - pointer.currentY) * 0.045;
-    drawSectionField(context, ranges, width, height, windowRef.scrollY || 0, elapsed, {
-      x: reduced?.matches ? 0 : (pointer.currentX / width - .5) * 2,
-      y: reduced?.matches ? 0 : (pointer.currentY / height - .5) * 2,
+    pointer.strength += ((pointer.active && !still ? 1 : 0) - pointer.strength) * 0.06;
+
+    drawSignalField(context, width, height, scrollY, elapsed, {
+      x: pointer.currentX,
+      y: pointer.currentY,
+      strength: pointer.strength,
     });
 
+    // Nodes drift and travel with the page at different depths (parallax), wrapping around.
     for (const node of nodes) {
       node.x += node.vx * delta * 60;
       node.y += node.vy * delta * 60;
       if (node.x < 0 || node.x > width) node.vx *= -1;
       if (node.y < 0 || node.y > height) node.vy *= -1;
+      const offsetX = still ? 0 : (pointer.currentX - width / 2) * node.depth * 0.012;
+      const offsetY = still ? 0 : (pointer.currentY - height / 2) * node.depth * 0.012;
+      node.px = node.x + offsetX;
+      node.py = wrap(node.y + offsetY - scrollY * node.depth * SCROLL_PARALLAX, height);
     }
 
+    context.lineWidth = 0.7;
     for (let firstIndex = 0; firstIndex < nodes.length; firstIndex += 1) {
       const first = nodes[firstIndex];
       for (let secondIndex = firstIndex + 1; secondIndex < nodes.length; secondIndex += 1) {
         const second = nodes[secondIndex];
-        const distance = Math.hypot(first.x - second.x, first.y - second.y);
+        const distance = Math.hypot(first.px - second.px, first.py - second.py);
         if (distance > CONNECTION_DISTANCE) continue;
+        const weight = 1 - distance / CONNECTION_DISTANCE;
 
         context.beginPath();
-        context.moveTo(first.x, first.y);
-        context.lineTo(second.x, second.y);
-        context.lineWidth = 0.7;
+        context.moveTo(first.px, first.py);
+        context.lineTo(second.px, second.py);
         context.strokeStyle = GRAPHITE_LINE;
-        context.globalAlpha = 1 - distance / CONNECTION_DISTANCE;
+        context.globalAlpha = weight;
+        context.stroke();
+
+        // A few strong links carry a travelling signal: data moving through the network.
+        if (!still && weight > .35 && (firstIndex * 7 + secondIndex * 3) % 5 === 0) {
+          const t = (elapsed * .32 + ((firstIndex * 13 + secondIndex * 29) % 17) / 17) % 1;
+          context.beginPath();
+          context.arc(first.px + (second.px - first.px) * t, first.py + (second.py - first.py) * t, 1.3, 0, Math.PI * 2);
+          context.fillStyle = SIGNAL;
+          context.globalAlpha = weight * Math.sin(t * Math.PI);
+          context.fill();
+        }
+      }
+    }
+
+    // The cursor behaves like one more node and links to its neighbours.
+    if (pointer.strength > .02) {
+      for (const node of nodes) {
+        const distance = Math.hypot(node.px - pointer.currentX, node.py - pointer.currentY);
+        if (distance > POINTER_DISTANCE) continue;
+        context.beginPath();
+        context.moveTo(pointer.currentX, pointer.currentY);
+        context.lineTo(node.px, node.py);
+        context.strokeStyle = AMBER_LINE;
+        context.globalAlpha = (1 - distance / POINTER_DISTANCE) * pointer.strength;
         context.stroke();
       }
     }
 
     for (const node of nodes) {
-      const pointerOffsetX = (pointer.currentX - width / 2) * node.depth * 0.012;
-      const pointerOffsetY = (pointer.currentY - height / 2) * node.depth * 0.012;
       context.beginPath();
-      context.arc(node.x + pointerOffsetX, node.y + pointerOffsetY, node.radius, 0, Math.PI * 2);
+      context.arc(node.px, node.py, node.radius, 0, Math.PI * 2);
       context.fillStyle = node.accent ? AMBER_NODE : GRAPHITE_NODE;
       context.globalAlpha = 1;
       context.fill();
@@ -173,16 +207,15 @@ export function initTechnicalCanvas(
   const handlePointerMove = (event) => {
     if (event.pointerType === 'touch' || reduced?.matches) return;
     const bounds = canvas.getBoundingClientRect();
+    pointer.active = true;
     pointer.targetX = event.clientX - bounds.left;
     pointer.targetY = event.clientY - bounds.top;
   };
+  const handlePointerOut = (event) => {
+    if (!event.relatedTarget) resetPointer();
+  };
 
   resizeCanvas();
-  const layoutObserver = windowRef.ResizeObserver && new windowRef.ResizeObserver(() => {
-    measureSections();
-    startAnimation();
-  });
-  if (documentRef.body) layoutObserver?.observe(documentRef.body);
   const onScroll = () => { if (reduced?.matches) startAnimation(); };
   windowRef.addEventListener?.('scroll', onScroll, { passive: true });
   reduced?.addEventListener?.('change', startAnimation);
@@ -190,13 +223,12 @@ export function initTechnicalCanvas(
   windowRef.addEventListener?.('resize', handleResize);
   if (finePointer) {
     windowRef.addEventListener('pointermove', handlePointerMove, { passive: true });
-    windowRef.addEventListener('pointerleave', resetPointer);
+    documentRef.addEventListener?.('pointerout', handlePointerOut);
   }
   startAnimation();
 
   return () => {
     pauseAnimation();
-    layoutObserver?.disconnect();
     reduced?.removeEventListener?.('change', startAnimation);
     windowRef.removeEventListener?.('scroll', onScroll);
     if (resizeTimer !== undefined) clearTimer(resizeTimer);
@@ -204,7 +236,7 @@ export function initTechnicalCanvas(
     windowRef.removeEventListener?.('resize', handleResize);
     if (finePointer) {
       windowRef.removeEventListener('pointermove', handlePointerMove);
-      windowRef.removeEventListener('pointerleave', resetPointer);
+      documentRef.removeEventListener?.('pointerout', handlePointerOut);
     }
   };
 }

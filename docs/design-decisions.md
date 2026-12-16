@@ -42,3 +42,26 @@ A arquitetura permanece HTML, CSS modular e JavaScript ES modules, sem dependên
 ## Metadados
 
 O documento inclui title e description voltados a AI Engineering, além de Open Graph e Twitter Card básicos sem domínio próprio ou imagem social inventados.
+
+## Fundo contínuo e efeitos (revisão de dezembro de 2026)
+
+As seções deixaram de ter fundos próprios (tons de superfície, iluminação radial em posições diferentes e um desenho procedural distinto por seção). Agora a página inteira compartilha uma única superfície fixa: a grade, uma luz âmbar ambiente que acompanha o cursor e um só motivo no Canvas, um "terreno de sinais" com linhas de contorno e pulsos âmbar cuja fase avança com a rolagem. As seções são separadas apenas por um filete idêntico.
+
+Efeitos adicionados em `js/effects.js` e `css/effects.css`, todos decorativos e desativados por `prefers-reduced-motion`:
+
+- nome do hero entrando letra por letra e títulos de seção palavra por palavra (o texto original continua disponível para leitores de tela);
+- rótulos técnicos decodificados ao entrar na tela;
+- ícones traçados como o monograma do preloader;
+- chips de competências em sequência, borda âmbar que segue o cursor nos cartões e brilho nos botões;
+- anel de cursor e botões magnéticos apenas em ponteiros finos;
+- faixa de tecnologias entre o hero e o Sobre, indicação de rolagem e trilho de seções em telas largas;
+- rede do Canvas com paralaxe de rolagem, sinais percorrendo as conexões e ligações com o cursor.
+
+## Inglês, detalhes técnicos e metadados (dezembro de 2026)
+
+- O título continua **Desenvolvedor** (**Developer** em inglês) em todo o site e na imagem de compartilhamento.
+- Versão em inglês com seletor PT/EN no cabeçalho e no menu mobile (`js/i18n.js`).
+- Cada projeto ganhou um painel "Como funciona" com desafio, fluxo e decisões técnicas, escrito só com fatos da documentação pública de cada repositório.
+- Competências usadas nos projetos publicados viram links para eles (`data-skills`); as demais continuam como rótulos.
+- Favicon, ícone para iOS, imagem Open Graph 1200 × 630, URL canônica e `hreflang`.
+- Texto mínimo de cerca de 11 px; o rótulo "SYS.01 / BUILDING INTELLIGENCE" foi removido e o botão de pausa do carrossel ficou discreto.

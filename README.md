@@ -63,6 +63,12 @@ A capa inicia a sequência e cada etapa fica visível por 3,2 segundos. Duas ou 
 
 Para conferir, passe o mouse pelo cartão do projeto ou toque na captura. Pelo teclado, use Tab para focar a captura e Enter ou Espaço para iniciar. Teste a rolagem para fora do cartão e a preferência de movimento reduzido, que desativa a rotação automática, o início por hover e as transições das demonstrações.
 
+## Idiomas
+
+O português é o idioma de origem e fica no `index.html`. A versão em inglês está em `js/i18n.js`: cada texto traduzível recebe `data-i18n` (texto), `data-i18n-html` (texto com `<br>`, `<strong>` ou `<span>`) ou `data-i18n-attr="atributo:chave"`, e a chave correspondente precisa existir no dicionário `en` (o teste `tests/i18n.test.mjs` confere). O idioma vem de `?lang=en`, da escolha salva no navegador ou, na primeira visita, do idioma do navegador. Trocar o idioma recarrega a página na mesma posição, sem repetir a abertura.
+
+Ao cadastrar um projeto, liste em `data-skills` (separado por `|`) as competências da seção `#skills` usadas nele. Só essas viram links para o projeto.
+
 ## Currículo
 
 “Visualizar CV” abre a prévia do currículo. Dentro da janela, “Baixar CV” baixa o [PDF original](docs/Fernando-Felippe-CV.pdf). Ao atualizar o PDF, gere novamente a [prévia vetorial](docs/Fernando-Felippe-CV.svg) a partir da mesma página. Use os primeiros 12 caracteres do SHA-256 do novo PDF no parâmetro `v` dos quatro endereços do currículo em `index.html` para que o navegador carregue a revisão publicada.

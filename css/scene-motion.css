@@ -1,25 +1,12 @@
-/* Section lighting and the orbital signature use the same graphite and amber as the interface. */
+/* Every section sits on the same continuous background (see effects.css); the orbital
+   signature uses the same graphite and amber as the interface. */
 #technical-canvas { opacity: .89; }
-main > section {
-  --scene-play: paused;
-  --light-origin: 74% 44%;
-}
-main > section[id] {
-  background-image: radial-gradient(ellipse at var(--light-origin), rgba(203, 151, 70, .09), transparent 58%);
-}
+main > section { --scene-play: paused; }
 main > section.in-view { --scene-play: running; }
 html.tab-hidden main > section { --scene-play: paused; }
-.about-section { --light-origin: 18% 62%; }
-.skills-section { --light-origin: 87% 24%; }
-.projects-section { --light-origin: 83% 49%; }
-.contact-section {
-  --light-origin: 74% 43%;
-  background-color: rgba(12, 14, 17, .56);
-  border-top: 1px solid var(--color-line);
-}
 .contact-grid { align-items: center; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 .contact-copy .section-heading { max-width: 14ch; }
-.contact-copy .section-heading span { display: block; color: #efbf74; }
+.contact-copy .heading-accent { display: block; color: #efbf74; }
 .contact-signature { display: grid; justify-items: center; gap: 1rem; min-width: 0; }
 .signature-emblem {
   position: relative;
@@ -154,7 +141,7 @@ html.tab-hidden main > section { --scene-play: paused; }
     transform: translateY(-4px);
   }
 
-  .hero-copy.is-visible h1, .contact-copy.is-visible .section-heading span {
+  .hero-copy.is-visible h1, .contact-copy.is-visible .heading-accent {
     animation: line-rise 750ms cubic-bezier(.2,.8,.2,1) both;
   }
   .intro-active .hero-copy h1 { animation: none; }

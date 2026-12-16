@@ -1,3 +1,5 @@
+import { t } from './i18n.js?v=0011993f7e93';
+
 const AUTO_INTERVAL = 5000;
 const MANUAL_INTERVAL = 8000;
 
@@ -9,14 +11,14 @@ export function initProjectCarousel(root, projects) {
   const stage = document.createElement('div');
   stage.className = 'featured-stage';
   root.setAttribute('role', 'region');
-  root.setAttribute('aria-roledescription', 'carrossel');
+  root.setAttribute('aria-roledescription', t('js.carousel'));
 
   const slides = featured.map((project) => {
     const name = project.querySelector('h3').textContent;
     const slide = document.createElement('a');
     slide.className = 'featured-card';
     slide.href = '#' + project.id;
-    slide.setAttribute('aria-label', 'Conhecer ' + name);
+    slide.setAttribute('aria-label', t('js.explore', { name }));
 
     const cover = project.querySelector('.project-preview img');
     const media = (cover.closest('picture') ?? cover).cloneNode(true);
@@ -114,7 +116,7 @@ export function initProjectCarousel(root, projects) {
     }
     if (manual) {
       resumeAt = Date.now() + MANUAL_INTERVAL;
-      status.textContent = slides[index].name + ', projeto ' + (index + 1) + ' de ' + slides.length;
+      status.textContent = t('js.position', { name: slides[index].name, index: index + 1, total: slides.length });
     }
     schedule();
   }
@@ -122,16 +124,16 @@ export function initProjectCarousel(root, projects) {
   const indicators = [];
   if (slides.length > 1) {
     stage.classList.add('has-navigation');
-    button('Projeto anterior', '', () => select(index - 1, true), stage).className = 'featured-nav featured-nav-previous';
+    button(t('js.previous'), '', () => select(index - 1, true), stage).className = 'featured-nav featured-nav-previous';
     slides.forEach(({ name }, position) => {
-      const dot = button('Mostrar ' + name, '', () => select(position, true));
+      const dot = button(t('js.show', { name }), '', () => select(position, true));
       dot.className = 'featured-dot';
       indicators.push(dot);
     });
-    button('Próximo projeto', '', () => select(index + 1, true), stage).className = 'featured-nav featured-nav-next';
-    const pauseButton = button('Pausar alternância automática', 'Ⅱ', () => {
+    button(t('js.next'), '', () => select(index + 1, true), stage).className = 'featured-nav featured-nav-next';
+    const pauseButton = button(t('js.pause'), 'Ⅱ', () => {
       paused = !paused;
-      pauseButton.setAttribute('aria-label', paused ? 'Retomar alternância automática' : 'Pausar alternância automática');
+      pauseButton.setAttribute('aria-label', paused ? t('js.resume') : t('js.pause'));
       pauseButton.textContent = paused ? '▷' : 'Ⅱ';
       schedule();
     });

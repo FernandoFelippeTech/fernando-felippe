@@ -1,3 +1,5 @@
+import { t } from './i18n.js?v=0011993f7e93';
+
 const OPEN_CLASS = 'is-open';
 const ACTIVE_CLASS = 'is-active';
 
@@ -19,7 +21,7 @@ export function initNavigation(
   const setMenuOpen = (isOpen, restoreFocus = false) => {
     mobileMenu.classList.toggle(OPEN_CLASS, isOpen);
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    menuToggle.setAttribute('aria-label', isOpen ? t('js.menuClose') : t('js.menuOpen'));
     if (!isOpen && restoreFocus) menuToggle.focus();
   };
 

@@ -118,7 +118,7 @@ test('projects presents StudyFlow with its dashboard preview and public reposito
 test('verified contact channels and footer positioning remain', () => {
   const html = read('index.html');
   for (const href of ['mailto:fernandofelippe2018@gmail.com', 'https://www.linkedin.com/in/fernando-felippe', 'https://github.com/FernandoFelippeTech', 'https://wa.me/5517991993731']) assert.ok(html.includes(`href="${href}"`));
-  assert.match(html, /<strong>Fernando Felippe<\/strong>\s*<small>Desenvolvedor<\/small>/);
+  assert.match(html, /<strong>Fernando Felippe<\/strong>\s*<small[^>]*>Desenvolvedor<\/small>/);
 });
 
 test('progressive enhancement and accessibility hooks remain', () => {
@@ -131,7 +131,7 @@ test('progressive enhancement and accessibility hooks remain', () => {
 });
 
 test('styles remain modular and responsive', () => {
-  const files = ['base', 'components', 'sections', 'motion', 'responsive', 'projects', 'scene-motion'];
+  const files = ['base', 'components', 'sections', 'motion', 'responsive', 'projects', 'scene-motion', 'effects'];
   const imports = [...read('css/style.css').matchAll(/@import url\("\.\/(.+?)\.css\?v=[a-f0-9]{12}"\);/g)];
   assert.deepEqual(imports.map(match => match[1]), files);
   const css = files.map((file) => read(`css/${file}.css`)).join('\n');
@@ -265,7 +265,7 @@ test('project demo scenes reference distinct local WebP images without preloadin
     assert.ok(card.includes(`srcset="images/${id}.webp" type="image/webp"`));
     assert.ok(cover.length < readFileSync(resolve(projectRoot, `images/${id}.png`)).length);
     const scenes = card.match(/<ol hidden data-demo-scenes[\s\S]*?<\/ol>/)?.[0] ?? '';
-    const files = [...scenes.matchAll(/data-image="(images\/demos\/[^"]+\.webp)">[^<]+/g)].map((match) => match[1]);
+    const files = [...scenes.matchAll(/data-image="(images\/demos\/[^"]+\.webp)"[^>]*>[^<]+/g)].map((match) => match[1]);
     assert.equal(new Set(files).size, count);
     for (const file of files) {
       const bytes = readFileSync(resolve(projectRoot, file));
@@ -386,8 +386,9 @@ test('technical canvas draws, pauses, resizes, and cleans up safely', async () =
   const cleanup = initTechnicalCanvas(fixture.documentRef, fixture.windowRef, () => 0.5);
   fixture.runFrame();
   assert.equal(fixture.canvas.width, 1800);
-  assert.equal(fixture.context.arcs, 42);
-  assert.ok(fixture.context.strokeStyles.every((color) => !color.includes('245, 166, 35')));
+  assert.ok(fixture.context.arcs >= 42);
+  assert.ok(fixture.context.strokeStyles.includes('rgba(129, 136, 150, 0.16)'));
+  assert.ok(fixture.context.strokeStyles.every((color) => !color.includes('245, 166, 35, 0.34')));
   fixture.documentRef.hidden = true;
   fixture.documentRef.emit('visibilitychange');
   assert.equal(fixture.animationFrames.size, 0);

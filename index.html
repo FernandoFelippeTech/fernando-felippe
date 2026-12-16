@@ -8,17 +8,51 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fernando Felippe | Desenvolvedor">
   <meta property="og:description" content="Software, dados e inteligência artificial transformados em aplicações reais.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://fernandofelippetech.github.io/fernando-felippe/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://fernandofelippetech.github.io/fernando-felippe/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fernando Felippe, Desenvolvedor. Inteligência Artificial e Engenharia de Software.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fernandofelippetech.github.io/fernando-felippe/images/og-image.png">
   <meta name="twitter:title" content="Fernando Felippe | Desenvolvedor">
   <meta name="twitter:description" content="Software, dados e inteligência artificial transformados em aplicações reais.">
+  <link rel="canonical" href="https://fernandofelippetech.github.io/fernando-felippe/">
+  <link rel="alternate" hreflang="pt-BR" href="https://fernandofelippetech.github.io/fernando-felippe/">
+  <link rel="alternate" hreflang="en" href="https://fernandofelippetech.github.io/fernando-felippe/?lang=en">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#08090b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/style.css?v=12d8d5ef88c5">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("js");
+      let lang = "pt";
+      try {
+        const param = new URLSearchParams(location.search).get("lang");
+        const stored = localStorage.getItem("ff-lang");
+        const browser = (navigator.languages && navigator.languages[0]) || navigator.language || "pt";
+        if (param === "en" || param === "pt") lang = param;
+        else if (stored === "en" || stored === "pt") lang = stored;
+        else if (!/^pt\b/i.test(browser)) lang = "en";
+        if (sessionStorage.getItem("ff-lang-return") !== null) root.dataset.skipIntro = "true";
+      } catch (error) { /* storage unavailable: keep Portuguese */ }
+      root.dataset.lang = lang;
+      if (lang === "en") {
+        root.lang = "en";
+        root.classList.add("i18n-pending");
+        setTimeout(() => root.classList.remove("i18n-pending"), 1500);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=b2d3626025e6">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Pular para o conteúdo</a>
 
   <div id="preloader" aria-hidden="true" hidden>
     <svg class="preloader-mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -31,6 +65,7 @@
     (() => {
       const intro = document.getElementById('preloader');
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      if (document.documentElement.dataset?.skipIntro) return;
       let safetyTimer;
       const root = document.documentElement;
       const finishIntro = () => {
@@ -59,33 +94,35 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#hero" aria-label="Fernando Felippe — início">
+      <a class="brand" href="#hero" aria-label="Fernando Felippe — início" data-i18n-attr="aria-label:a11y.home">
         <img src="images/ff-mark.svg" alt="" width="44" height="44">
         <span>Fernando Felippe</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a class="nav-link" href="#hero">Início</a>
-        <a class="nav-link" href="#about">Sobre</a>
-        <a class="nav-link" href="#skills">Competências</a>
-        <a class="nav-link" href="#projects">Projetos</a>
-        <a class="nav-link" href="#contact">Contato</a>
+      <nav class="desktop-nav" aria-label="Navegação principal" data-i18n-attr="aria-label:a11y.mainNav">
+        <a class="nav-link" href="#hero" data-i18n="nav.hero">Início</a>
+        <a class="nav-link" href="#about" data-i18n="nav.about">Sobre</a>
+        <a class="nav-link" href="#skills" data-i18n="nav.skills">Competências</a>
+        <a class="nav-link" href="#projects" data-i18n="nav.projects">Projetos</a>
+        <a class="nav-link" href="#contact" data-i18n="nav.contact">Contato</a>
       </nav>
 
-      <a class="cv-link desktop-cv" href="docs/Fernando-Felippe-CV.pdf?v=a0242c604701" data-open-cv>Visualizar CV</a>
+      <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:a11y.language"><button type="button" data-lang-switch="pt" lang="pt-BR" aria-pressed="true">PT</button><button type="button" data-lang-switch="en" lang="en" aria-pressed="false">EN</button></div>
+      <a class="cv-link desktop-cv" href="docs/Fernando-Felippe-CV.pdf?v=a0242c604701" data-open-cv data-i18n="cv.view">Visualizar CV</a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
     </div>
 
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação mobile">
-      <a class="mobile-link" href="#hero">Início</a>
-      <a class="mobile-link" href="#about">Sobre</a>
-      <a class="mobile-link" href="#skills">Competências</a>
-      <a class="mobile-link" href="#projects">Projetos</a>
-      <a class="mobile-link" href="#contact">Contato</a>
-      <a class="mobile-cv" href="docs/Fernando-Felippe-CV.pdf?v=a0242c604701" data-open-cv>Visualizar CV</a>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação mobile" data-i18n-attr="aria-label:a11y.mobileNav">
+      <a class="mobile-link" href="#hero" data-i18n="nav.hero">Início</a>
+      <a class="mobile-link" href="#about" data-i18n="nav.about">Sobre</a>
+      <a class="mobile-link" href="#skills" data-i18n="nav.skills">Competências</a>
+      <a class="mobile-link" href="#projects" data-i18n="nav.projects">Projetos</a>
+      <a class="mobile-link" href="#contact" data-i18n="nav.contact">Contato</a>
+      <a class="mobile-cv" href="docs/Fernando-Felippe-CV.pdf?v=a0242c604701" data-open-cv data-i18n="cv.view">Visualizar CV</a>
+      <div class="lang-switch mobile-lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:a11y.language"><button type="button" data-lang-switch="pt" lang="pt-BR" aria-pressed="true">PT</button><button type="button" data-lang-switch="en" lang="en" aria-pressed="false">EN</button></div>
     </nav>
   </header>
 
@@ -93,47 +130,54 @@
     <section id="hero" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy" data-reveal>
-          <p class="eyebrow">INTELIGÊNCIA ARTIFICIAL • ENGENHARIA DE SOFTWARE</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">INTELIGÊNCIA ARTIFICIAL • ENGENHARIA DE SOFTWARE</p>
           <h1>Fernando Felippe</h1>
-          <p class="hero-role"><span class="hero-role-text">Desenvolvedor</span><span class="terminal-cursor" aria-hidden="true"></span></p>
-          <p class="hero-stack">Python • LLMs • RAG • Agentes de IA • APIs • SQL</p>
-          <p class="hero-statement">Código que <strong>resolve problemas</strong>.<br>Inteligência que <strong>gera impacto</strong>.</p>
+          <p class="hero-role"><span class="hero-role-text" data-i18n="hero.role">Desenvolvedor</span><span class="terminal-cursor" aria-hidden="true"></span></p>
+          <p class="hero-stack" data-i18n="hero.stack">Python • LLMs • RAG • Agentes de IA • APIs • SQL</p>
+          <p class="hero-statement" data-i18n-html="hero.statement">Código que <strong>resolve problemas</strong>.<br>Inteligência que <strong>gera impacto</strong>.</p>
         </div>
 
         <div class="hero-featured" data-reveal>
-          <h2 class="featured-heading" id="featured-projects-heading">Meus projetos</h2>
+          <h2 class="featured-heading" data-i18n="hero.featured" id="featured-projects-heading">Meus projetos</h2>
           <div data-project-carousel aria-labelledby="featured-projects-heading" hidden></div>
-          <a class="button button-primary featured-cta" href="#projects">Ver todos os projetos <span aria-hidden="true">→</span></a>
+          <a class="button button-primary featured-cta" data-i18n-html="hero.cta" href="#projects">Ver todos os projetos <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <p class="hero-coordinate" aria-hidden="true">SYS.01 / BUILDING INTELLIGENCE</p>
+      <a class="scroll-cue" href="#about" aria-label="Rolar para a seção Sobre" data-i18n-attr="aria-label:a11y.scroll"><span aria-hidden="true" data-i18n="hero.scroll">ROLAR</span><i aria-hidden="true"></i></a>
     </section>
+
+    <div class="tech-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>Python</span><span>LLMs</span><span>RAG</span><span>Agentes de IA</span><span>APIs</span><span>SQL</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Node.js</span></div>
+        <div class="marquee-group"><span>Python</span><span>LLMs</span><span>RAG</span><span>Agentes de IA</span><span>APIs</span><span>SQL</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Node.js</span></div>
+      </div>
+    </div>
 
     <section id="about" class="about-section">
       <div class="container">
         <div class="section-intro" data-reveal>
-          <p class="eyebrow">SOBRE MIM</p>
-          <h2 class="section-heading">Software como base.<br>IA como direção.</h2>
-          <p>Desenvolvedor de software direcionando sua especialização para Engenharia de Inteligência Artificial.</p>
+          <p class="eyebrow" data-i18n="about.eyebrow">SOBRE MIM</p>
+          <h2 class="section-heading" data-i18n-html="about.heading">Software como base.<br>IA como direção.</h2>
+          <p data-i18n="about.intro">Desenvolvedor de software direcionando sua especialização para Engenharia de Inteligência Artificial.</p>
         </div>
 
         <div class="about-layout">
           <figure class="about-portrait" data-reveal>
-            <img src="images/Foto.jpg" width="768" height="1376" loading="lazy" alt="Fernando Felippe, desenvolvedor de software">
+            <img src="images/Foto.jpg" width="768" height="1376" loading="lazy" alt="Fernando Felippe, desenvolvedor de software" data-i18n-attr="alt:about.photo">
             <figcaption><span>Fernando Felippe</span><span>Software → AI</span></figcaption>
           </figure>
 
           <div class="about-content">
             <div class="about-copy" data-reveal>
-              <p>Sou desenvolvedor de software com foco em Engenharia de Inteligência Artificial, construindo minha especialização no desenvolvimento de soluções que integram software, dados e IA.</p>
-              <p>Minha base em desenvolvimento de software me permite ir além do uso isolado de modelos de IA, buscando entender como transformar essas tecnologias em aplicações reais, integradas a APIs, bancos de dados e outros sistemas.</p>
-              <p>Atualmente, direciono meus estudos e projetos para Python, LLMs, RAG, Agentes de IA, APIs e SQL, aprofundando progressivamente conhecimentos em Machine Learning e na construção, integração e implantação de sistemas baseados em IA.</p>
+              <p data-i18n="about.p1">Sou desenvolvedor de software com foco em Engenharia de Inteligência Artificial, construindo minha especialização no desenvolvimento de soluções que integram software, dados e IA.</p>
+              <p data-i18n="about.p2">Minha base em desenvolvimento de software me permite ir além do uso isolado de modelos de IA, buscando entender como transformar essas tecnologias em aplicações reais, integradas a APIs, bancos de dados e outros sistemas.</p>
+              <p data-i18n="about.p3">Atualmente, direciono meus estudos e projetos para Python, LLMs, RAG, Agentes de IA, APIs e SQL, aprofundando progressivamente conhecimentos em Machine Learning e na construção, integração e implantação de sistemas baseados em IA.</p>
             </div>
 
             <div class="about-summary" data-reveal>
-              <article class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5a3 3 0 0 0-3 3v.7a3 3 0 0 0-1.5 5.5V14A3 3 0 0 0 7 17v.5a3 3 0 0 0 5 2.2V4.3A3 3 0 0 0 9 3.5Zm6 0a3 3 0 0 1 3 3v.7a3 3 0 0 1 1.5 5.5V14a3 3 0 0 1-2.5 3v.5a3 3 0 0 1-5 2.2V4.3a3 3 0 0 1 3-0.8Z"/></svg><div><h3>INTELIGÊNCIA ARTIFICIAL</h3><p>LLMs, RAG, Agentes e aplicações inteligentes.</p></div></article>
-              <article class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-5 7 5 7M16 5l5 7-5 7M14 3l-4 18"/></svg><div><h3>DESENVOLVIMENTO DE SOFTWARE</h3><p>APIs, Python, JavaScript/TypeScript e arquitetura de sistemas.</p></div></article>
-              <article class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><div><h3>DADOS</h3><p>SQL, modelagem e integração de dados.</p></div></article>
+              <article class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5a3 3 0 0 0-3 3v.7a3 3 0 0 0-1.5 5.5V14A3 3 0 0 0 7 17v.5a3 3 0 0 0 5 2.2V4.3A3 3 0 0 0 9 3.5Zm6 0a3 3 0 0 1 3 3v.7a3 3 0 0 1 1.5 5.5V14a3 3 0 0 1-2.5 3v.5a3 3 0 0 1-5 2.2V4.3a3 3 0 0 1 3-0.8Z"/></svg><div><h3 data-i18n="about.ai">INTELIGÊNCIA ARTIFICIAL</h3><p data-i18n="about.aiText">LLMs, RAG, Agentes e aplicações inteligentes.</p></div></article>
+              <article class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-5 7 5 7M16 5l5 7-5 7M14 3l-4 18"/></svg><div><h3 data-i18n="about.dev">DESENVOLVIMENTO DE SOFTWARE</h3><p data-i18n="about.devText">APIs, Python, JavaScript/TypeScript e arquitetura de sistemas.</p></div></article>
+              <article class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><div><h3 data-i18n="about.data">DADOS</h3><p data-i18n="about.dataText">SQL, modelagem e integração de dados.</p></div></article>
             </div>
           </div>
         </div>
@@ -143,9 +187,9 @@
     <section id="skills" class="skills-section">
       <div class="container">
         <div class="section-intro" data-reveal>
-          <p class="eyebrow">COMPETÊNCIAS</p>
-          <h2 class="section-heading">Tecnologia organizada por sistemas.</h2>
-          <p>Stack e áreas de foco para construir aplicações que conectam inteligência, software e dados.</p>
+          <p class="eyebrow" data-i18n="skills.eyebrow">COMPETÊNCIAS</p>
+          <h2 class="section-heading" data-i18n="skills.heading">Tecnologia organizada por sistemas.</h2>
+          <p data-i18n="skills.intro">Stack e áreas de foco para construir aplicações que conectam inteligência, software e dados.</p>
         </div>
 
         <div class="skills-grid">
@@ -156,7 +200,7 @@
             <span class="skill-index">02</span><div class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m18 13-11 11 11 11M30 13l11 11-11 11M28 8l-8 32"/></svg></div><div class="skill-content"><h3>BACKEND &amp; APIs</h3><ul><li>APIs</li><li>Python</li><li>Node.js</li><li>JavaScript</li></ul></div><div class="skill-microgrid grid-api" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </article>
           <article class="skill-group system-card" data-reveal>
-            <span class="skill-index">03</span><div class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="14" ry="6"/><path d="M10 11v13c0 3.3 6.3 6 14 6s14-2.7 14-6V11M10 24v13c0 3.3 6.3 6 14 6s14-2.7 14-6V24"/></svg></div><div class="skill-content"><h3>DADOS</h3><ul><li>SQL</li><li>Modelagem de dados</li><li>Integração de dados</li></ul></div><div class="skill-microgrid grid-data" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="skill-index">03</span><div class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="14" ry="6"/><path d="M10 11v13c0 3.3 6.3 6 14 6s14-2.7 14-6V11M10 24v13c0 3.3 6.3 6 14 6s14-2.7 14-6V24"/></svg></div><div class="skill-content"><h3 data-i18n="skills.data">DADOS</h3><ul><li>SQL</li><li>Modelagem de dados</li><li>Integração de dados</li></ul></div><div class="skill-microgrid grid-data" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </article>
           <article class="skill-group system-card" data-reveal>
             <span class="skill-index">04</span><div class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m12 15 10 9-10 9M26 34h12"/></svg></div><div class="skill-content"><h3>SOFTWARE ENGINEERING</h3><ul><li>Git / GitHub</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>React</li></ul></div><div class="skill-microgrid grid-software" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -167,47 +211,103 @@
 
     <section id="projects" class="projects-section">
       <div class="container">
-        <h2 class="section-heading" data-reveal>Projetos</h2>
-        <article id="europatrack" class="project-card system-card" data-featured="Explore cursos e bolsas na Europa e planeje sua candidatura." data-reveal>
+        <h2 class="section-heading" data-reveal data-i18n="projects.heading">Projetos</h2>
+        <article id="europatrack" class="project-card system-card" data-featured="Explore cursos e bolsas na Europa e planeje sua candidatura." data-skills="Python|APIs|SQL|Modelagem de dados|Integração de dados|Git / GitHub|TypeScript|HTML|CSS|React" data-i18n-attr="data-featured:europa.featured" data-reveal>
           <div class="project-copy">
             <h3>EuropaTrack</h3>
-            <p>Aplicação local para encontrar cursos e bolsas na Europa, acompanhar editais e organizar candidaturas e custos.</p>
-            <p>Implementei um catálogo com filtros por país, instituição e ciclo, além do monitoramento de fontes e de um painel de planejamento.</p>
+            <p data-i18n="europa.p1">Aplicação local para encontrar cursos e bolsas na Europa, acompanhar editais e organizar candidaturas e custos.</p>
+            <p data-i18n="europa.p2">Implementei um catálogo com filtros por país, instituição e ciclo, além do monitoramento de fontes e de um painel de planejamento.</p>
             <p class="project-stack" data-terminal-text="Python · FastAPI · React · SQLite"><span data-terminal-output>Python · FastAPI · React · SQLite</span><span class="terminal-cursor" data-terminal-cursor aria-hidden="true"></span></p>
-            <a class="button button-secondary" href="https://github.com/FernandoFelippeTech/EuropaTrack">Ver código no GitHub</a>
+            <a class="button button-secondary" href="https://github.com/FernandoFelippeTech/EuropaTrack" data-i18n="projects.github">Ver código no GitHub</a>
           </div>
           <figure class="project-preview">
             <picture>
               <source srcset="images/europatrack.webp" type="image/webp">
-              <img src="images/europatrack.png" width="1280" height="760" loading="lazy" alt="Tela inicial do EuropaTrack com navegação para explorar cursos, bolsas e planejamento">
+              <img src="images/europatrack.png" width="1280" height="760" loading="lazy" alt="Tela inicial do EuropaTrack com navegação para explorar cursos, bolsas e planejamento" data-i18n-attr="alt:europa.alt">
             </picture>
-            <figcaption>Captura com dados de demonstração.</figcaption>
-            <ol hidden data-demo-scenes data-opening="Visão geral por destino">
-              <li data-image="images/demos/europatrack-instituicoes.webp">Explorar instituições</li>
-              <li data-image="images/demos/europatrack-financas.webp">Planejamento financeiro</li>
+            <figcaption data-i18n="projects.caption">Captura com dados de demonstração.</figcaption>
+            <ol hidden data-demo-scenes data-opening="Visão geral por destino" data-i18n-attr="data-opening:europa.opening">
+              <li data-image="images/demos/europatrack-instituicoes.webp" data-i18n="europa.scene1">Explorar instituições</li>
+              <li data-image="images/demos/europatrack-financas.webp" data-i18n="europa.scene2">Planejamento financeiro</li>
             </ol>
           </figure>
+          <details class="project-details">
+            <summary><span data-i18n="projects.how">Como funciona</span></summary>
+            <div class="project-details-body">
+              <div class="detail-block">
+                <h4 data-i18n="projects.challenge">Desafio</h4>
+                <p data-i18n="europa.challenge">Cursos, bolsas e prazos para estudar na Europa ficam espalhados em páginas, catálogos e PDFs de cada instituição e mudam ao longo do ciclo de candidatura.</p>
+              </div>
+              <div class="detail-block detail-flow">
+                <h4 data-i18n="projects.flow">Fluxo</h4>
+                <ol class="flow-steps">
+              <li><strong data-i18n="europa.s1">Fontes oficiais</strong><span data-i18n="europa.s1d">páginas, feeds, APIs e PDFs</span></li>
+              <li><strong data-i18n="europa.s2">Coletores agendados</strong><span data-i18n="europa.s2d">descoberta 6 h · monitoramento 1 h · bolsas 24 h</span></li>
+              <li><strong data-i18n="europa.s3">SQLite local</strong><span data-i18n="europa.s3d">histórico guardado por edição</span></li>
+              <li><strong data-i18n="europa.s4">FastAPI</strong><span data-i18n="europa.s4d">regras e revisão de mudanças</span></li>
+              <li><strong data-i18n="europa.s5">Interface React</strong><span data-i18n="europa.s5d">catálogo, planejamento e finanças</span></li>
+                </ol>
+              </div>
+              <div class="detail-block">
+                <h4 data-i18n="projects.decisions">Decisões técnicas</h4>
+                <ul class="detail-list">
+              <li data-i18n="europa.d1">Cada edição de curso guarda suas fontes e seu histórico; mudanças críticas passam por revisão antes de valer.</li>
+              <li data-i18n="europa.d2">Requisitos de bolsas são avaliados com evidências, indicando quais critérios foram de fato verificados.</li>
+              <li data-i18n="europa.d3">Conversões de moeda usam a PTAX do Banco Central do Brasil, com data e fonte.</li>
+              <li data-i18n="europa.d4">Tudo roda em 127.0.0.1: candidaturas, documentos e reserva ficam no computador.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
-        <article id="studyflow" class="project-card system-card" data-featured="Organize seus materiais e estude com flashcards, revisões e simulados." data-reveal>
+        <article id="studyflow" class="project-card system-card" data-featured="Organize seus materiais e estude com flashcards, revisões e simulados." data-skills="Python|LLMs|RAG|APIs|SQL|Modelagem de dados|Git / GitHub|TypeScript|HTML|CSS|React" data-i18n-attr="data-featured:study.featured" data-reveal>
           <div class="project-copy">
             <h3>StudyFlow</h3>
-            <p>Aplicação local para organizar materiais, estudar com flashcards e simulados e acompanhar sessões de foco.</p>
-            <p>Implementei repetição espaçada com FSRS, um Pomodoro flutuante e geração de questões com IA a partir dos materiais do estudante, com referências e revisão antes da aprovação.</p>
+            <p data-i18n="study.p1">Aplicação local para organizar materiais, estudar com flashcards e simulados e acompanhar sessões de foco.</p>
+            <p data-i18n="study.p2">Implementei repetição espaçada com FSRS, um Pomodoro flutuante e geração de questões com IA a partir dos materiais do estudante, com referências e revisão antes da aprovação.</p>
             <p class="project-stack" data-terminal-text="Python · FastAPI · React · SQLite · FSRS"><span data-terminal-output>Python · FastAPI · React · SQLite · FSRS</span><span class="terminal-cursor" data-terminal-cursor aria-hidden="true"></span></p>
-            <a class="button button-secondary" href="https://github.com/FernandoFelippeTech/StudyFlow">Ver código no GitHub</a>
+            <a class="button button-secondary" href="https://github.com/FernandoFelippeTech/StudyFlow" data-i18n="projects.github">Ver código no GitHub</a>
           </div>
           <figure class="project-preview">
             <picture>
               <source srcset="images/studyflow.webp" type="image/webp">
-              <img src="images/studyflow.png" width="1280" height="760" loading="lazy" alt="Painel do StudyFlow com revisões pendentes, gráfico de atividade e agenda de estudos">
+              <img src="images/studyflow.png" width="1280" height="760" loading="lazy" alt="Painel do StudyFlow com revisões pendentes, gráfico de atividade e agenda de estudos" data-i18n-attr="alt:study.alt">
             </picture>
-            <figcaption>Captura com dados de demonstração.</figcaption>
-            <ol hidden data-demo-scenes data-opening="Painel de estudos">
-              <li data-image="images/demos/studyflow-biblioteca.webp">Biblioteca de materiais</li>
-              <li data-image="images/demos/studyflow-cartao.webp">Praticar com flashcards</li>
-              <li data-image="images/demos/studyflow-revisao.webp">Revelar e avaliar a resposta</li>
+            <figcaption data-i18n="projects.caption">Captura com dados de demonstração.</figcaption>
+            <ol hidden data-demo-scenes data-opening="Painel de estudos" data-i18n-attr="data-opening:study.opening">
+              <li data-image="images/demos/studyflow-biblioteca.webp" data-i18n="study.scene1">Biblioteca de materiais</li>
+              <li data-image="images/demos/studyflow-cartao.webp" data-i18n="study.scene2">Praticar com flashcards</li>
+              <li data-image="images/demos/studyflow-revisao.webp" data-i18n="study.scene3">Revelar e avaliar a resposta</li>
             </ol>
           </figure>
+          <details class="project-details">
+            <summary><span data-i18n="projects.how">Como funciona</span></summary>
+            <div class="project-details-body">
+              <div class="detail-block">
+                <h4 data-i18n="projects.challenge">Desafio</h4>
+                <p data-i18n="study.challenge">Transformar materiais de várias disciplinas em revisões e simulados toma tempo, e usar IA sobre eles exige cuidado com o que é enviado a um serviço externo.</p>
+              </div>
+              <div class="detail-block detail-flow">
+                <h4 data-i18n="projects.flow">Fluxo</h4>
+                <ol class="flow-steps">
+              <li><strong data-i18n="study.s1">Material</strong><span data-i18n="study.s1d">arquivo ou texto colado</span></li>
+              <li><strong data-i18n="study.s2">Extração e indexação</strong><span data-i18n="study.s2d">seções no SQLite FTS5</span></li>
+              <li><strong data-i18n="study.s3">Recuperação</strong><span data-i18n="study.s3d">até 12 trechos do recorte</span></li>
+              <li><strong data-i18n="study.s4">Modelo de IA</strong><span data-i18n="study.s4d">Gemini ou ChatGPT</span></li>
+              <li><strong data-i18n="study.s5">Rascunho revisado</strong><span data-i18n="study.s5d">aprovado com referência ao trecho</span></li>
+                </ol>
+              </div>
+              <div class="detail-block">
+                <h4 data-i18n="projects.decisions">Decisões técnicas</h4>
+                <ul class="detail-list">
+              <li data-i18n="study.d1">Nada é enviado à IA sem confirmação, e só os trechos necessários, com limites por trecho e mensagem.</li>
+              <li data-i18n="study.d2">Questões de múltipla escolha são validadas (alternativas distintas e resposta presente) antes do uso.</li>
+              <li data-i18n="study.d3">Fila de tarefas persistente: extrações interrompidas voltam para a fila; gerações exigem nova solicitação para não repetir chamadas externas.</li>
+              <li data-i18n="study.d4">Credenciais ficam no Gerenciador de Credenciais do Windows; backups validam a restauração e não levam chaves.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
       </div>
     </section>
@@ -215,9 +315,9 @@
     <section id="contact" class="contact-section">
       <div class="container contact-grid">
         <div class="contact-copy" data-reveal>
-          <p class="eyebrow">CONTATO</p>
-          <h2 class="section-heading">Vamos construir <span>algo inteligente?</span></h2>
-          <p>Se existe um problema real, uma ideia ou um sistema que pode evoluir com software e IA, vamos conversar.</p>
+          <p class="eyebrow" data-i18n="contact.eyebrow">CONTATO</p>
+          <h2 class="section-heading" data-i18n-html="contact.heading">Vamos construir <span class="heading-accent">algo inteligente?</span></h2>
+          <p data-i18n="contact.text">Se existe um problema real, uma ideia ou um sistema que pode evoluir com software e IA, vamos conversar.</p>
         </div>
         <div class="contact-signature" data-reveal>
           <div class="signature-emblem" aria-hidden="true">
@@ -230,7 +330,7 @@
             </div>
           </div>
           <div class="social-actions">
-            <a href="mailto:fernandofelippe2018@gmail.com" aria-label="Enviar e-mail" title="Enviar e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg></a>
+            <a href="mailto:fernandofelippe2018@gmail.com" aria-label="Enviar e-mail" title="Enviar e-mail" data-i18n-attr="aria-label:contact.email;title:contact.email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg></a>
             <a href="https://www.linkedin.com/in/fernando-felippe" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/></svg></a>
             <a href="https://github.com/FernandoFelippeTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-3.5c.1-1-.3-1.8-.8-2.3 3-.3 6.1-1.5 6.1-6.7A5.2 5.2 0 0 0 19 4.9 4.8 4.8 0 0 0 18.9 1S17.8.7 15 2.4a13.4 13.4 0 0 0-6 0C6.2.7 5.1 1 5.1 1A4.8 4.8 0 0 0 5 4.9a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7-.4.4-.7 1-.8 1.8-1 .5-3.4 1.3-4.8-1.4 0 0-.9-1.6-2.5-1.7M9 21v-4"/></svg></a>
             <a href="https://wa.me/5517991993731" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.8 1.9c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.6 1.2 1.6 2.1 2.8 2.7.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.5.3.5.5 0 .4-.2 1.5-1 2.1-.7.6-1.7.8-2.6.5-1.2-.4-2.8-1-4.5-2.5-1.4-1.3-2.4-2.9-2.7-4-.3-1 .1-2 .6-2.7Z"/></svg></a>
@@ -242,27 +342,27 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <a class="footer-brand" href="#hero" aria-label="Fernando Felippe — início"><img src="images/ff-mark.svg" alt="" width="40" height="40"><span><strong>Fernando Felippe</strong><small>Desenvolvedor</small></span></a>
-      <div class="footer-center"><nav class="footer-nav" aria-label="Navegação do rodapé"><a href="#hero">Início</a><a href="#about">Sobre</a><a href="#skills">Competências</a><a href="#projects">Projetos</a><a href="#contact">Contato</a></nav><p>© 2026 Fernando Felippe. Todos os direitos reservados.</p></div>
+      <a class="footer-brand" href="#hero" aria-label="Fernando Felippe — início" data-i18n-attr="aria-label:a11y.home"><img src="images/ff-mark.svg" alt="" width="40" height="40"><span><strong>Fernando Felippe</strong><small data-i18n="footer.role">Desenvolvedor</small></span></a>
+      <div class="footer-center"><nav class="footer-nav" aria-label="Navegação do rodapé" data-i18n-attr="aria-label:a11y.footerNav"><a href="#hero" data-i18n="nav.hero">Início</a><a href="#about" data-i18n="nav.about">Sobre</a><a href="#skills" data-i18n="nav.skills">Competências</a><a href="#projects" data-i18n="nav.projects">Projetos</a><a href="#contact" data-i18n="nav.contact">Contato</a></nav><p data-i18n="footer.rights">© 2026 Fernando Felippe. Todos os direitos reservados.</p></div>
       <div class="footer-social"><a href="https://www.linkedin.com/in/fernando-felippe" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/></svg></a><a href="https://github.com/FernandoFelippeTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-3.5c.1-1-.3-1.8-.8-2.3 3-.3 6.1-1.5 6.1-6.7A5.2 5.2 0 0 0 19 4.9 4.8 4.8 0 0 0 18.9 1S17.8.7 15 2.4a13.4 13.4 0 0 0-6 0C6.2.7 5.1 1 5.1 1A4.8 4.8 0 0 0 5 4.9a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7-.4.4-.7 1-.8 1.8M9 21v-4"/></svg></a></div>
     </div>
   </footer>
 
   <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-title">
     <div class="cv-dialog-header">
-      <h2 id="cv-title">Currículo</h2>
+      <h2 id="cv-title" data-i18n="cv.title">Currículo</h2>
       <div class="cv-dialog-actions">
-        <a class="cv-link" href="docs/Fernando-Felippe-CV.pdf?v=a0242c604701" download="Fernando-Felippe-CV.pdf">Baixar CV</a>
+        <a class="cv-link" href="docs/Fernando-Felippe-CV.pdf?v=a0242c604701" data-i18n="cv.download" download="Fernando-Felippe-CV.pdf">Baixar CV</a>
         <form method="dialog">
-          <button class="cv-close" type="submit" aria-label="Fechar currículo" autofocus>×</button>
+          <button class="cv-close" type="submit" aria-label="Fechar currículo" data-i18n-attr="aria-label:cv.close" autofocus>×</button>
         </form>
       </div>
     </div>
-    <div class="cv-pages" data-cv-pages tabindex="0" role="region" aria-label="Páginas do currículo">
-      <img src="docs/Fernando-Felippe-CV.svg?v=a0242c604701" width="595" height="842" loading="lazy" alt="Currículo completo de Fernando Felippe, incluindo os projetos EuropaTrack e StudyFlow. O PDF contém o texto selecionável e os links.">
+    <div class="cv-pages" data-cv-pages tabindex="0" role="region" aria-label="Páginas do currículo" data-i18n-attr="aria-label:cv.pages">
+      <img src="docs/Fernando-Felippe-CV.svg?v=a0242c604701" width="595" height="842" loading="lazy" alt="Currículo completo de Fernando Felippe, incluindo os projetos EuropaTrack e StudyFlow. O PDF contém o texto selecionável e os links." data-i18n-attr="alt:cv.alt">
     </div>
   </dialog>
 
-  <script type="module" src="js/main.js?v=b9eb4cdd19fd"></script>
+  <script type="module" src="js/main.js?v=9e532933f3b1"></script>
 </body>
 </html>

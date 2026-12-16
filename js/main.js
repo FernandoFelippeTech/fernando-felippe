@@ -1,9 +1,12 @@
-import { initNavigation } from './navigation.js?v=24ad55d0d79c';
+import { initNavigation } from './navigation.js?v=f555d0879e78';
 import { initReveal } from './reveal.js?v=a5d711ecc32d';
-import { initTechnicalCanvas } from './technical-canvas.js?v=70987a552575';
+import { initTechnicalCanvas } from './technical-canvas.js?v=5f3681a6f7d1';
 import { initProjectTerminal } from './project-terminal.js?v=9b76d1eb7ab3';
-import { initProjectCarousel } from './project-carousel.js?v=402353c1e76d';
-import { initProjectShowcases } from './project-showcase.js?v=2d378e6be345';
+import { initProjectCarousel } from './project-carousel.js?v=3926e3954ff6';
+import { initProjectShowcases } from './project-showcase.js?v=520e8b849165';
+import { applyTranslations } from './i18n.js?v=0011993f7e93';
+import { initSkillLinks } from './skill-links.js?v=542ff0e70f30';
+import { initEffects } from './effects.js?v=43be840f0d2b';
 
 function initCvDialog() {
   const dialog = document.getElementById('cv-dialog');
@@ -83,6 +86,9 @@ function initReadingProgress() {
 }
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+  applyTranslations();
+  initSkillLinks();
+  initEffects();
   initReadingProgress();
   initNavigation();
   initReveal();
