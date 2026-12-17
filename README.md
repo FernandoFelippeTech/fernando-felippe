@@ -73,6 +73,12 @@ Ao cadastrar um projeto, liste em `data-skills` (separado por `|`) as competênc
 
 “Visualizar CV” abre a prévia do currículo. Dentro da janela, “Baixar CV” baixa o [PDF original](docs/Fernando-Felippe-CV.pdf). Ao atualizar o PDF, gere novamente a [prévia vetorial](docs/Fernando-Felippe-CV.svg) a partir da mesma página. Use os primeiros 12 caracteres do SHA-256 do novo PDF no parâmetro `v` dos quatro endereços do currículo em `index.html` para que o navegador carregue a revisão publicada.
 
+## Fontes, busca e página 404
+
+As fontes Space Grotesk e IBM Plex Mono ficam em `fonts/` (licença SIL OFL, arquivos `OFL-*.txt`) e são declaradas no início de `css/base.css`; a página não faz requisições ao Google Fonts. O `<head>` traz dados estruturados do tipo `Person`, e `sitemap.xml` lista as versões em português e inglês. Não há `robots.txt`: em um site de projeto do GitHub Pages ele não ficaria na raiz do domínio e seria ignorado.
+
+`404.html` é independente do restante do CSS e usa endereços absolutos (`/fernando-felippe/...`), porque o GitHub Pages a serve em qualquer caminho inexistente.
+
 ## Publicação
 
 Após editar CSS ou JavaScript, execute `npm run assets:sync` e depois `npm run validate`. O primeiro comando atualiza os endereços dos arquivos alterados e de quem os importa. Assim, quem já visitou o site recebe as animações e os estilos da mesma versão ao carregar o HTML atualizado.

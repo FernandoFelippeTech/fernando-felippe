@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=23d91e34a0ed';
+import { t } from './i18n.js?v=31b11a539dfb';
 
 const OPEN_CLASS = 'is-open';
 const ACTIVE_CLASS = 'is-active';

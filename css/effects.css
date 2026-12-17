@@ -67,7 +67,7 @@ main > section:not(#hero) {
   }
   .skill-group.is-visible:hover .is-traceable :is(path, circle, ellipse, rect),
   .summary-item:hover .is-traceable :is(path, circle, ellipse, rect),
-  .about-education:hover .is-traceable :is(path, circle, ellipse, rect) {
+  .about-fact:hover .is-traceable :is(path, circle, ellipse, rect) {
     animation: retrace 1.1s cubic-bezier(.65, 0, .35, 1) both;
   }
 }

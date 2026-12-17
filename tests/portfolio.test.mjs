@@ -117,7 +117,7 @@ test('projects presents StudyFlow with its dashboard preview and public reposito
 
 test('verified contact channels and footer positioning remain', () => {
   const html = read('index.html');
-  for (const href of ['mailto:fernandofelippe2018@gmail.com', 'https://www.linkedin.com/in/fernando-felippe', 'https://github.com/FernandoFelippeTech', 'https://wa.me/5517991993731']) assert.ok(html.includes(`href="${href}"`));
+  for (const href of ['mailto:fernandofelippe2026@gmail.com', 'https://www.linkedin.com/in/fernando-felippe', 'https://github.com/FernandoFelippeTech', 'https://wa.me/5517991993731']) assert.ok(html.includes(`href="${href}"`));
   assert.match(html, /<strong>Fernando Felippe<\/strong>\s*<small[^>]*>Desenvolvedor<\/small>/);
 });
 
@@ -287,11 +287,11 @@ test('about uses compact unnumbered summaries while preserving skills cards', ()
 test('about lists the degree in progress without inventing dates or certificates', () => {
   const html = read('index.html');
   const about = html.match(/<section id="about"[\s\S]*?<\/section>/)?.[0] ?? '';
-  const education = about.match(/<div class="about-education"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)?.[0] ?? '';
+  const education = about.match(/<div class="about-fact about-education"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)?.[0] ?? '';
   assert.match(education, /data-i18n="about.education">FORMAÇÃO ACADÊMICA</);
-  assert.match(education, />Análise e Desenvolvimento de Sistemas</);
+  assert.match(education, />Tecnólogo em Análise e Desenvolvimento de Sistemas</);
   assert.match(education, /UNIRP · Centro Universitário de Rio Preto/);
-  assert.match(education, /4 de 5 semestres concluídos · conclusão prevista em 2027/);
+  assert.match(education, /4 de 5 semestres concluídos · conclusão prevista em julho de 2027/);
   assert.equal((education.match(/<li class="is-done">/g) ?? []).length, 4);
   assert.equal((education.match(/<li>/g) ?? []).length, 1);
   assert.match(education, /class="education-progress" aria-hidden="true"/);
@@ -311,6 +311,49 @@ test('each project explains what was learned as a fourth detail block', () => {
     assert.match(learned, /data-i18n="projects.learned">O que aprendi</);
     assert.equal((learned.match(/<li data-i18n="(?:europa|study)\.l\d">/g) ?? []).length, 3);
   }
+});
+
+test('about tells where Fernando lives, what he looks for and his current job', () => {
+  const html = read('index.html');
+  const hero = html.match(/<section id="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const about = html.match(/<section id="about"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(hero, /class="hero-location"[\s\S]*?Região de São José do Rio Preto – SP/);
+  assert.doesNotMatch(html + read('js/i18n.js'), /Guapia/);
+  assert.equal((about.match(/<div class="about-copy"[\s\S]*?<\/div>/)?.[0].match(/<p\b/g) ?? []).length, 2);
+  assert.match(about, /class="about-availability"[\s\S]*?Busco oportunidades em desenvolvimento de software e IA\.[\s\S]*?Moro na região de São José do Rio Preto – SP e aceito vagas remotas, presenciais e híbridas/);
+  const job = about.match(/<div class="about-fact about-experience"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)?.[0] ?? '';
+  assert.match(job, />Assistente Técnico</);
+  assert.match(job, />VS Solutions Automação Comercial</);
+  assert.match(job, />mai\/2026 – atual</);
+  assert.ok(about.indexOf('about-experience') < about.indexOf('about-education'));
+});
+
+test('only the skill without a published project is marked as being studied', () => {
+  const skills = read('index.html').match(/<section id="skills"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const learning = [...skills.matchAll(/<li class="is-learning"[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]);
+  assert.deepEqual(learning, ['Agentes de IA']);
+  assert.match(skills, /data-note="em estudo" data-i18n-attr="data-note:skills.learning"/);
+});
+
+test('fonts are served by the site itself, with their licenses', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/);
+  const faces = [...read('css/base.css').matchAll(/url\('\.\.\/(fonts\/[^']+\.woff2)'\)/g)].map((match) => match[1]);
+  assert.equal(faces.length, 6);
+  for (const file of [...faces, 'fonts/OFL-SpaceGrotesk.txt', 'fonts/OFL-IBMPlexMono.txt']) assert.ok(existsSync(resolve(projectRoot, file)), file);
+  for (const [, file] of html.matchAll(/rel="preload" href="([^"]+)" as="font"/g)) assert.ok(faces.includes(file), file);
+});
+
+test('search engines get a Person record, a sitemap and a 404 page', () => {
+  const html = read('index.html');
+  const person = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '{}');
+  assert.equal(person['@type'], 'Person');
+  assert.equal(person.email, 'mailto:fernandofelippe2026@gmail.com');
+  assert.deepEqual(person.address, { '@type': 'PostalAddress', addressRegion: 'SP', addressCountry: 'BR' });
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/fernandofelippetech\.github\.io\/fernando-felippe\/<\/loc>/);
+  const notFound = read('404.html');
+  assert.match(notFound, /href="\/fernando-felippe\/"/);
+  assert.doesNotMatch(notFound, /(?:href|src|url\()["(]?(?!\/fernando-felippe\/|#|https?:)[a-z]/i);
 });
 
 test('contact and footer use accessible inline SVG social links without icon libraries', () => {
@@ -362,14 +405,14 @@ test('on phones the project screenshot comes before the text and carousel arrows
 test('contact shows the e-mail, labels each channel and offers a copy button', async () => {
   const html = read('index.html');
   const contact = html.match(/<section id="contact"[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(contact, /<a href="mailto:fernandofelippe2018@gmail\.com">fernandofelippe2018@gmail\.com<\/a>/);
-  assert.match(contact, /<button class="copy-email" type="button" data-copy-email="fernandofelippe2018@gmail\.com"[^>]*hidden>Copiar<\/button>/);
+  assert.match(contact, /<a href="mailto:fernandofelippe2026@gmail\.com">fernandofelippe2026@gmail\.com<\/a>/);
+  assert.match(contact, /<button class="copy-email" type="button" data-copy-email="fernandofelippe2026@gmail\.com"[^>]*hidden>Copiar<\/button>/);
   for (const label of ['E-mail', 'LinkedIn', 'GitHub', 'WhatsApp']) assert.match(contact, new RegExp(`<span[^>]*>${label}</span></a>`));
 
   const { initCopyEmail } = await import('../js/main.js');
   let copied;
   let click;
-  const button = { hidden: true, textContent: 'Copiar', dataset: { copyEmail: 'fernandofelippe2018@gmail.com' }, classList: { values: new Set(), add(name) { this.values.add(name); }, remove(name) { this.values.delete(name); } }, addEventListener: (type, handler) => { click = handler; } };
+  const button = { hidden: true, textContent: 'Copiar', dataset: { copyEmail: 'fernandofelippe2026@gmail.com' }, classList: { values: new Set(), add(name) { this.values.add(name); }, remove(name) { this.values.delete(name); } }, addEventListener: (type, handler) => { click = handler; } };
   const status = { textContent: '' };
   const doc = { querySelector: (selector) => selector === '[data-copy-email]' ? button : status };
   initCopyEmail(doc, {});
@@ -377,7 +420,7 @@ test('contact shows the e-mail, labels each channel and offers a copy button', a
   initCopyEmail(doc, { clipboard: { writeText: async (text) => { copied = text; } } });
   assert.equal(button.hidden, false);
   await click();
-  assert.equal(copied, 'fernandofelippe2018@gmail.com');
+  assert.equal(copied, 'fernandofelippe2026@gmail.com');
   assert.equal(button.textContent, 'Copiado');
   assert.equal(status.textContent, 'E-mail copiado.');
 });
@@ -444,7 +487,7 @@ test('skills cards keep the exact approved content in compact technical composit
   const expected = new Map([
     ['AI ENGINEERING', ['Python', 'LLMs', 'RAG', 'Agentes de IA']],
     ['BACKEND &amp; APIs', ['APIs', 'Python', 'Node.js', 'JavaScript']],
-    ['DADOS', ['SQL', 'Modelagem de dados', 'Integração de dados']],
+    ['DADOS', ['SQL', 'SQL Server', 'Modelagem de dados', 'Integração de dados']],
     ['SOFTWARE ENGINEERING', ['Git / GitHub', 'TypeScript', 'HTML', 'CSS', 'React']],
   ]);
   assert.equal((skills.match(/class="skill-group system-card/g) ?? []).length, 4);
@@ -455,7 +498,7 @@ test('skills cards keep the exact approved content in compact technical composit
     assert.match(skills, new RegExp(`>${category}<`));
     for (const item of items) assert.match(skills, new RegExp(`>${item.replace('.', '\\.')}<`));
   }
-  const listedSkills = [...skills.matchAll(/<li>([^<]+)<\/li>/g)].map((match) => match[1]);
+  const listedSkills = [...skills.matchAll(/<li[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]);
   assert.deepEqual(listedSkills, [...expected.values()].flat());
 });
 

@@ -83,3 +83,11 @@ Revisão feita a partir de capturas no computador e no celular. A abertura com o
 - **Contato:** o e-mail aparece escrito, com botão "Copiar" (só onde o navegador oferece a área de transferência), e cada canal tem o nome visível.
 - **Âmbar com função:** as etiquetas das Competências têm borda neutra. Só a barra das que levam a um projeto fica âmbar, além do destaque ao passar o mouse.
 - **Indicador de seções:** fica oculto enquanto o topo da página está visível, para não encostar nas setas do carrossel.
+
+## Experiência, localização e busca (dezembro de 2026)
+
+- O "Sobre" passou a ter um parágrafo só, seguido de um destaque com o que Fernando busca, onde mora e as modalidades aceitas. A localização também aparece no topo, abaixo da stack.
+- A experiência atual entra como um bloco igual ao da formação (`.about-fact`), com cargo, empresa, período e uma linha de atividades. Empregos fora da área de tecnologia ficam só no currículo.
+- Competências: "Agentes de IA" é marcada como "em estudo", porque nenhum projeto publicado usa agentes. "SQL Server" entra em Dados por vir da experiência profissional; o SQLite já aparece na stack dos projetos.
+- Um só e-mail no site, no currículo e nos dados estruturados.
+- No currículo, apenas a linha do período mudou (4º para 5º). A linha foi reescrita na mesma fonte embutida (Latin Modern Roman 10), na mesma posição e com a mesma largura; a comparação por pixels mostra alteração só no dígito.

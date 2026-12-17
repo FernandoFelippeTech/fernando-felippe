@@ -1,12 +1,12 @@
-import { initNavigation } from './navigation.js?v=bcadd7e0a5e9';
+import { initNavigation } from './navigation.js?v=cce2c0df156a';
 import { initReveal } from './reveal.js?v=a5d711ecc32d';
 import { initTechnicalCanvas } from './technical-canvas.js?v=78c0821304ab';
 import { initProjectTerminal } from './project-terminal.js?v=9b76d1eb7ab3';
-import { initProjectCarousel } from './project-carousel.js?v=25ee7e54aeb5';
-import { initProjectShowcases } from './project-showcase.js?v=773611d6d96c';
-import { applyTranslations, t } from './i18n.js?v=23d91e34a0ed';
-import { initSkillLinks } from './skill-links.js?v=fd74d9570f05';
-import { initEffects } from './effects.js?v=aab672341bbd';
+import { initProjectCarousel } from './project-carousel.js?v=0a86b404486a';
+import { initProjectShowcases } from './project-showcase.js?v=d551a2b98727';
+import { applyTranslations, t } from './i18n.js?v=31b11a539dfb';
+import { initSkillLinks } from './skill-links.js?v=b8488ebe6d67';
+import { initEffects } from './effects.js?v=f5e5d1d05ce5';
 
 // The copy button only appears where the Clipboard API exists; the mailto link always works.
 export function initCopyEmail(documentRef = globalThis.document, navigatorRef = globalThis.navigator) {
