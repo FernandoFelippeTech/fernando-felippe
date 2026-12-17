@@ -351,6 +351,8 @@ test('search engines get a Person record, a sitemap and a 404 page', () => {
   assert.equal(person.email, 'mailto:fernandofelippe2026@gmail.com');
   assert.deepEqual(person.address, { '@type': 'PostalAddress', addressRegion: 'SP', addressCountry: 'BR' });
   assert.match(read('sitemap.xml'), /<loc>https:\/\/fernandofelippetech\.github\.io\/fernando-felippe\/<\/loc>/);
+  // Google Search Console ownership: removing this file drops the verification.
+  assert.equal(read('googlee60fd6732ac0e148.html'), 'google-site-verification: googlee60fd6732ac0e148.html');
   const notFound = read('404.html');
   assert.match(notFound, /href="\/fernando-felippe\/"/);
   assert.doesNotMatch(notFound, /(?:href|src|url\()["(]?(?!\/fernando-felippe\/|#|https?:)[a-z]/i);

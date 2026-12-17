@@ -14,7 +14,7 @@
 ## Pendente
 
 - [ ] **Formação:** atualizar o site e o currículo ao concluir o curso (julho de 2027).
-- [ ] **Google Search Console:** cadastrar o site e enviar `sitemap.xml` para acelerar a indexação.
+- [ ] **Google Search Console:** arquivo de verificação publicado; falta clicar em “Verificar”, enviar `sitemap.xml` e solicitar a indexação da página principal.
 - [ ] **Contador de visitas:** escolher o serviço (GoatCounter recomendado: gratuito e sem cookies), criar a conta e incluir o script.
 - [ ] **LifeOS como terceiro projeto:** quando estiver maduro, preparar capturas com dados fictícios, decidir se o repositório será público e criar o cartão, a demonstração e o “Como funciona”.
 - [ ] **Certificações:** incluir somente quando houver cursos ou certificados para listar, com nome e emissor.

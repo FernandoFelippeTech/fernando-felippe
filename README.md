@@ -77,6 +77,8 @@ Ao cadastrar um projeto, liste em `data-skills` (separado por `|`) as competênc
 
 As fontes Space Grotesk e IBM Plex Mono ficam em `fonts/` (licença SIL OFL, arquivos `OFL-*.txt`) e são declaradas no início de `css/base.css`; a página não faz requisições ao Google Fonts. O `<head>` traz dados estruturados do tipo `Person`, e `sitemap.xml` lista as versões em português e inglês. Não há `robots.txt`: em um site de projeto do GitHub Pages ele não ficaria na raiz do domínio e seria ignorado.
 
+`googlee60fd6732ac0e148.html` comprova ao Google Search Console que o site é do Fernando. Não remova nem altere esse arquivo: sem ele, a verificação se perde.
+
 `404.html` é independente do restante do CSS e usa endereços absolutos (`/fernando-felippe/...`), porque o GitHub Pages a serve em qualquer caminho inexistente.
 
 ## Publicação
