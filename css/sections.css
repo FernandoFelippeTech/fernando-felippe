@@ -26,3 +26,14 @@
 .project-preview figcaption { padding: .55rem .75rem; color: var(--color-text-muted); font-size: .78rem; }
 
 .contact-section { overflow:hidden;padding-block:clamp(4rem,7vw,6rem) }.contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(18rem,5fr);align-items:center;gap:clamp(3rem,8vw,8rem)}.contact-copy .section-heading{max-width:11ch}.contact-copy>p:last-child{max-width:34rem;margin-top:1.4rem;color:var(--color-text-muted)}
+.about-education { display: grid; grid-template-columns: 2.3rem minmax(0,1fr) auto; align-items: center; gap: .85rem 1.5rem; margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--color-line); }
+.about-education svg { width: 2rem; height: 2rem; align-self: start; fill: none; stroke: var(--color-accent); stroke-width: 1.4; }
+.about-education h3 { font: 500 .7rem/1.45 var(--font-mono); letter-spacing: .05em; }
+.education-course { margin-top: .4rem; font-size: clamp(1rem,1.5vw,1.15rem); font-weight: 500; line-height: 1.35; }
+.education-school { margin-top: .2rem; color: var(--color-text-muted); font-size: .82rem; }
+.education-status { display: grid; justify-items: end; gap: .55rem; }
+.education-status p { max-width: 16rem; color: var(--color-text-muted); font: .7rem/1.5 var(--font-mono); text-align: right; }
+.education-progress { display: grid; grid-template-columns: repeat(5,1.6rem); gap: .3rem; }
+.education-progress li { height: .3rem; border: 1px solid rgba(245,166,35,.5); }
+.education-progress li.is-done { background: var(--color-accent); border-color: var(--color-accent); }
+@media (max-width:720px) { .about-education { grid-template-columns: 2.3rem minmax(0,1fr); } .education-status { grid-column: 2; justify-items: start; } .education-status p { text-align: left; } }

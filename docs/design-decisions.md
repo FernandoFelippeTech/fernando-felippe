@@ -65,3 +65,9 @@ Efeitos adicionados em `js/effects.js` e `css/effects.css`, todos decorativos e 
 - Competências usadas nos projetos publicados viram links para eles (`data-skills`); as demais continuam como rótulos.
 - Favicon, ícone para iOS, imagem Open Graph 1200 × 630, URL canônica e `hreflang`.
 - Texto mínimo de cerca de 11 px; o rótulo "SYS.01 / BUILDING INTELLIGENCE" foi removido e o botão de pausa do carrossel ficou discreto.
+
+## Formação e aprendizados (dezembro de 2026)
+
+A formação acadêmica fica dentro do “Sobre”, logo abaixo dos três pilares, para manter as cinco seções da navegação. O bloco usa o mesmo filete e o mesmo tipo de ícone traçado dos pilares e mostra o andamento do curso como cinco segmentos (quatro preenchidos). O texto ao lado diz o mesmo para leitores de tela. Não há datas de início nem certificações inventadas.
+
+Cada projeto ganhou um quarto bloco, “O que aprendi”, que ocupa a largura inteira do painel “Como funciona” abaixo das três colunas. Os itens resumem o que o próprio projeto exercita, a partir do código e da documentação publicados no GitHub.

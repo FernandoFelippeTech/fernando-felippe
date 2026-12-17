@@ -104,7 +104,7 @@ export function initDecodeText() {
 
 // Gives the outline icons a pathLength so CSS can trace them like the preloader monogram.
 export function initIconTrace() {
-  document.querySelectorAll('.summary-item svg, .skill-icon svg').forEach((svg) => {
+  document.querySelectorAll('.summary-item svg, .about-education svg, .skill-icon svg').forEach((svg) => {
     svg.querySelectorAll('path, circle, ellipse, rect').forEach((shape) => shape.setAttribute('pathLength', '1'));
     svg.classList.add('is-traceable');
   });

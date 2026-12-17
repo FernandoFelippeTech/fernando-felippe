@@ -85,6 +85,9 @@ const STRINGS = {
     'about.devText': 'APIs, Python, JavaScript/TypeScript and system architecture.',
     'about.data': 'DATA',
     'about.dataText': 'SQL, data modeling and data integration.',
+    'about.education': 'EDUCATION',
+    'about.course': 'Systems Analysis and Development',
+    'about.courseStatus': '4 of 5 semesters completed · expected to finish in 2027',
 
     'skills.eyebrow': 'SKILLS',
     'skills.heading': 'Technology organized into systems.',
@@ -98,6 +101,7 @@ const STRINGS = {
     'projects.challenge': 'Challenge',
     'projects.flow': 'Flow',
     'projects.decisions': 'Technical decisions',
+    'projects.learned': 'What I learned',
 
     'europa.featured': 'Explore courses and scholarships in Europe and plan your application.',
     'europa.p1': 'A local application for finding courses and scholarships in Europe, following calls for applications and organizing applications and costs.',
@@ -121,6 +125,9 @@ const STRINGS = {
     'europa.d2': 'Scholarship requirements are assessed with evidence, showing which criteria were actually checked.',
     'europa.d3': 'Currency conversions use the Central Bank of Brazil PTAX rate, with date and source.',
     'europa.d4': 'Everything runs on 127.0.0.1: applications, documents and savings stay on the computer.',
+    'europa.l1': 'Collecting web data on a schedule: running collectors, logging each source’s failures and keeping evidence of origin.',
+    'europa.l2': 'Treating changes as data: versioning per edition and reviewing a critical change before it counts.',
+    'europa.l3': 'Bringing FastAPI, React and SQLite together into a complete local application, from start-up to backup.',
 
     'study.featured': 'Organize your materials and study with flashcards, reviews and practice exams.',
     'study.p1': 'A local application for organizing study materials, practicing with flashcards and mock exams, and tracking focus sessions.',
@@ -145,6 +152,9 @@ const STRINGS = {
     'study.d2': 'Multiple-choice questions are validated (distinct options, expected answer present) before use.',
     'study.d3': 'A persistent job queue: interrupted extractions return to the queue, while generations require a new request so external calls are not repeated.',
     'study.d4': 'Credentials live in the Windows Credential Manager; backups validate the restore and never carry keys.',
+    'study.l1': 'Building an end-to-end RAG flow: extracting, indexing, retrieving excerpts and citing the source.',
+    'study.l2': 'Treating an LLM’s output as a draft: validating its structure and reviewing it before use.',
+    'study.l3': 'Controlling what goes to an external AI service and keeping credentials out of the code.',
 
     'contact.eyebrow': 'CONTACT',
     'contact.heading': 'Shall we build <span class="heading-accent">something intelligent?</span>',

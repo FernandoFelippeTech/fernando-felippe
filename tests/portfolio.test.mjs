@@ -284,6 +284,35 @@ test('about uses compact unnumbered summaries while preserving skills cards', ()
   for (const group of ['AI ENGINEERING', 'BACKEND &amp; APIs', 'DADOS', 'SOFTWARE ENGINEERING']) assert.match(html, new RegExp(group));
 });
 
+test('about lists the degree in progress without inventing dates or certificates', () => {
+  const html = read('index.html');
+  const about = html.match(/<section id="about"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const education = about.match(/<div class="about-education"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)?.[0] ?? '';
+  assert.match(education, /data-i18n="about.education">FORMAÇÃO ACADÊMICA</);
+  assert.match(education, />Análise e Desenvolvimento de Sistemas</);
+  assert.match(education, /UNIRP · Centro Universitário de Rio Preto/);
+  assert.match(education, /4 de 5 semestres concluídos · conclusão prevista em 2027/);
+  assert.equal((education.match(/<li class="is-done">/g) ?? []).length, 4);
+  assert.equal((education.match(/<li>/g) ?? []).length, 1);
+  assert.match(education, /class="education-progress" aria-hidden="true"/);
+  assert.doesNotMatch(about, /certifica/i);
+});
+
+test('each project explains what was learned as a fourth detail block', () => {
+  const html = read('index.html');
+  const projects = html.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const cards = [...projects.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(([card]) => card);
+  assert.equal(cards.length, 2);
+  for (const card of cards) {
+    const blocks = card.match(/class="detail-block[^"]*"/g) ?? [];
+    assert.equal(blocks.length, 4);
+    assert.match(blocks[3], /detail-learned/);
+    const learned = card.match(/<div class="detail-block detail-learned">[\s\S]*?<\/ul>/)?.[0] ?? '';
+    assert.match(learned, /data-i18n="projects.learned">O que aprendi</);
+    assert.equal((learned.match(/<li data-i18n="(?:europa|study)\.l\d">/g) ?? []).length, 3);
+  }
+});
+
 test('contact and footer use accessible inline SVG social links without icon libraries', () => {
   const html = read('index.html');
   const contact = html.match(/<section id="contact"[\s\S]*?<\/section>/)?.[0] ?? '';

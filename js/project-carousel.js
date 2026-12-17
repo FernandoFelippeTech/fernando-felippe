@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=0011993f7e93';
+import { t } from './i18n.js?v=e4158436f7d6';
 
 const AUTO_INTERVAL = 5000;
 const MANUAL_INTERVAL = 8000;
