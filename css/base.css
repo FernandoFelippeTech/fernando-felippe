@@ -12,7 +12,7 @@
   --font-mono: "IBM Plex Mono", monospace;
   --content-width: 1200px;
   --header-height: 76px;
-  --section-space: clamp(5.5rem, 10vw, 9rem);
+  --section-space: clamp(4rem, 7vw, 6.5rem);
   color-scheme: dark;
 }
 
@@ -37,10 +37,10 @@ p { text-wrap: pretty; }
 .container { width: min(calc(100% - 3rem), var(--content-width)); margin-inline: auto; }
 main, .site-footer { position: relative; z-index: 1; }
 section { position: relative; padding-block: var(--section-space); }
-.eyebrow { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--color-accent); font: 500 .7rem/1.4 var(--font-mono); letter-spacing: .15em; }
+.eyebrow { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--color-accent); font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .15em; }
 .eyebrow::before { width: 1.75rem; height: 1px; flex: 0 0 auto; background: var(--color-accent); content: ""; }
 .section-heading { max-width: 17ch; font-size: clamp(2.35rem, 5vw, 4.8rem); letter-spacing: -.06em; }
-.section-intro { display: grid; grid-template-columns: minmax(0, 8fr) minmax(16rem, 4fr); align-items: end; gap: 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.section-intro { display: grid; grid-template-columns: minmax(0, 8fr) minmax(16rem, 4fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); }
 .section-intro .eyebrow, .section-intro .section-heading { grid-column: 1; }
 .section-intro .eyebrow { margin-bottom: -.65rem; }
 .section-intro > p:last-child { grid-column: 2; grid-row: 1 / span 2; color: var(--color-text-muted); }

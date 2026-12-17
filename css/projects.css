@@ -132,7 +132,7 @@
   border-bottom: 1px solid var(--color-line);
   color: var(--color-text-muted);
   background: var(--color-surface-raised);
-  font: .68rem var(--font-mono);
+  font: .75rem var(--font-mono);
 }
 .showcase-window::before { width: .28rem; height: .28rem; border-radius: 50%; background: var(--color-accent); box-shadow: .53rem 0 var(--color-text-muted), 1.06rem 0 var(--color-text-muted); content: ""; }
 .showcase-stage { position: relative; overflow: hidden; isolation: isolate; touch-action: pan-y pinch-zoom; }
@@ -165,7 +165,7 @@
   border-radius: .2rem;
   color: var(--color-text);
   background: rgba(8, 9, 11, .94);
-  font: .7rem/1.35 var(--font-mono);
+  font: .75rem/1.35 var(--font-mono);
 }
 .showcase-scene-caption { top: .5rem; left: .5rem; z-index: 2; opacity: 0; color: var(--color-accent); transition: opacity 240ms ease; }
 .showcase-stage.is-playing .showcase-scene-caption { opacity: 1; }
@@ -183,7 +183,8 @@
 @media (max-width: 600px) {
   .featured-stage.has-navigation { grid-template-columns: minmax(0, 1fr); padding-inline: .9rem; }
   .featured-stage.has-navigation .featured-card { grid-column: 1; }
-  .featured-nav { position: absolute; grid-area: auto; inset-block-start: calc(50% - 22px); }
+  /* Arrows sit on the control row under the card, so they never cover the screenshot. */
+  .featured-nav { position: absolute; grid-area: auto; inset-block-start: 100%; }
   .featured-nav-previous { inset-inline-start: 0; }
   .featured-nav-next { inset-inline-end: 0; }
 }

@@ -211,10 +211,10 @@ test('reduced motion draws the canvas once and only redraws on viewport changes'
   cleanup();
 });
 
-test('canvas profile remains bounded for desktop and mobile', async () => {
+test('canvas pixel ratio remains bounded', async () => {
   const { getCanvasProfile } = await import('../js/technical-canvas.js');
-  assert.deepEqual(getCanvasProfile(1440, 3), { nodeCount: 42, pixelRatio: 1.5 });
-  assert.deepEqual(getCanvasProfile(480, 1), { nodeCount: 18, pixelRatio: 1 });
+  assert.deepEqual(getCanvasProfile(3), { pixelRatio: 1.5 });
+  assert.deepEqual(getCanvasProfile(1), { pixelRatio: 1 });
 });
 
 test('card lighting targets new system cards only on fine pointers', async () => {
@@ -324,6 +324,64 @@ test('contact and footer use accessible inline SVG social links without icon lib
   assert.doesNotMatch(html, /font-awesome|fontawesome|bootstrap-icons|cdnjs/i);
 });
 
+test('pointer effects keep the system cursor and leave buttons in place', () => {
+  const effects = read('js/effects.js');
+  const css = read('css/effects.css');
+  assert.doesNotMatch(effects + css, /cursor-ring|magnetic/i);
+  assert.match(effects, /--glow-x/);
+});
+
+test('the section rail stays hidden while the hero is in view', () => {
+  const effects = read('js/effects.js');
+  assert.match(effects, /className = 'section-rail is-at-top'/);
+  assert.match(effects, /toggle\('is-at-top', best === 0\)/);
+  assert.match(read('css/effects.css'), /\.section-rail\.is-at-top \{[^}]*opacity: 0/);
+});
+
+test('no text is set below 12px', () => {
+  const files = ['base', 'components', 'sections', 'motion', 'responsive', 'projects', 'scene-motion', 'effects'];
+  const small = files.flatMap((file) => [...read(`css/${file}.css`).matchAll(/font(?:-size)?:[^;}]*/g)]
+    .flatMap(([declaration]) => [...declaration.matchAll(/(?<![\d.])(0?\.\d+)rem/g)].map(([, value]) => Number(value)))
+    .filter((value) => value < .75).map((value) => `${file}: ${value}rem`));
+  assert.deepEqual(small, []);
+});
+
+test('skill chips keep neutral borders and mark linked skills with amber only', () => {
+  const sections = read('css/sections.css');
+  const effects = read('css/effects.css');
+  assert.match(sections, /\.skill-group li::before\{[^}]*color:var\(--color-text-muted\)/);
+  assert.doesNotMatch(effects, /li\.has-project \{[^}]*border-color:/);
+  assert.match(effects, /li\.has-project::before \{ color: var\(--color-accent\); \}/);
+});
+
+test('on phones the project screenshot comes before the text and carousel arrows leave the card', () => {
+  assert.match(read('css/responsive.css'), /\.project-card \.project-preview \{ order: -1; \}/);
+  assert.match(read('css/projects.css'), /\.featured-nav \{ position: absolute; grid-area: auto; inset-block-start: 100%; \}/);
+});
+
+test('contact shows the e-mail, labels each channel and offers a copy button', async () => {
+  const html = read('index.html');
+  const contact = html.match(/<section id="contact"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(contact, /<a href="mailto:fernandofelippe2018@gmail\.com">fernandofelippe2018@gmail\.com<\/a>/);
+  assert.match(contact, /<button class="copy-email" type="button" data-copy-email="fernandofelippe2018@gmail\.com"[^>]*hidden>Copiar<\/button>/);
+  for (const label of ['E-mail', 'LinkedIn', 'GitHub', 'WhatsApp']) assert.match(contact, new RegExp(`<span[^>]*>${label}</span></a>`));
+
+  const { initCopyEmail } = await import('../js/main.js');
+  let copied;
+  let click;
+  const button = { hidden: true, textContent: 'Copiar', dataset: { copyEmail: 'fernandofelippe2018@gmail.com' }, classList: { values: new Set(), add(name) { this.values.add(name); }, remove(name) { this.values.delete(name); } }, addEventListener: (type, handler) => { click = handler; } };
+  const status = { textContent: '' };
+  const doc = { querySelector: (selector) => selector === '[data-copy-email]' ? button : status };
+  initCopyEmail(doc, {});
+  assert.equal(button.hidden, true);
+  initCopyEmail(doc, { clipboard: { writeText: async (text) => { copied = text; } } });
+  assert.equal(button.hidden, false);
+  await click();
+  assert.equal(copied, 'fernandofelippe2018@gmail.com');
+  assert.equal(button.textContent, 'Copiado');
+  assert.equal(status.textContent, 'E-mail copiado.');
+});
+
 test('project terminal module is present as a separate responsibility', () => {
   assert.equal(existsSync(resolve(projectRoot, 'js/project-terminal.js')), true);
   assert.match(read('js/main.js'), /from ['"]\.\/project-terminal\.js\?v=[a-f0-9]{12}['"]/);
@@ -415,9 +473,10 @@ test('technical canvas draws, pauses, resizes, and cleans up safely', async () =
   const cleanup = initTechnicalCanvas(fixture.documentRef, fixture.windowRef, () => 0.5);
   fixture.runFrame();
   assert.equal(fixture.canvas.width, 1800);
-  assert.ok(fixture.context.arcs >= 42);
-  assert.ok(fixture.context.strokeStyles.includes('rgba(129, 136, 150, 0.16)'));
-  assert.ok(fixture.context.strokeStyles.every((color) => !color.includes('245, 166, 35, 0.34')));
+  assert.ok(fixture.context.arcs > 0);
+  assert.ok(fixture.context.strokeStyles.includes('rgba(161, 174, 188, 1)'));
+  // Only the signal terrain is drawn: no node network and no links to the cursor.
+  assert.ok(fixture.context.strokeStyles.every((color) => !/129, 136, 150|245, 166, 35, 0\.34/.test(color)));
   fixture.documentRef.hidden = true;
   fixture.documentRef.emit('visibilitychange');
   assert.equal(fixture.animationFrames.size, 0);

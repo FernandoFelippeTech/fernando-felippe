@@ -1,12 +1,38 @@
-import { initNavigation } from './navigation.js?v=cdcfbc830471';
+import { initNavigation } from './navigation.js?v=bcadd7e0a5e9';
 import { initReveal } from './reveal.js?v=a5d711ecc32d';
-import { initTechnicalCanvas } from './technical-canvas.js?v=5f3681a6f7d1';
+import { initTechnicalCanvas } from './technical-canvas.js?v=78c0821304ab';
 import { initProjectTerminal } from './project-terminal.js?v=9b76d1eb7ab3';
-import { initProjectCarousel } from './project-carousel.js?v=1989c78585ac';
-import { initProjectShowcases } from './project-showcase.js?v=20c1b491c37a';
-import { applyTranslations } from './i18n.js?v=e4158436f7d6';
-import { initSkillLinks } from './skill-links.js?v=aeefbdc063ae';
-import { initEffects } from './effects.js?v=eba3552e09b7';
+import { initProjectCarousel } from './project-carousel.js?v=25ee7e54aeb5';
+import { initProjectShowcases } from './project-showcase.js?v=773611d6d96c';
+import { applyTranslations, t } from './i18n.js?v=23d91e34a0ed';
+import { initSkillLinks } from './skill-links.js?v=fd74d9570f05';
+import { initEffects } from './effects.js?v=aab672341bbd';
+
+// The copy button only appears where the Clipboard API exists; the mailto link always works.
+export function initCopyEmail(documentRef = globalThis.document, navigatorRef = globalThis.navigator) {
+  const button = documentRef?.querySelector?.('[data-copy-email]');
+  if (!button || typeof navigatorRef?.clipboard?.writeText !== 'function') return;
+  const status = documentRef.querySelector('[data-copy-status]');
+  const label = button.textContent;
+  let timer;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigatorRef.clipboard.writeText(button.dataset.copyEmail);
+    } catch {
+      return;
+    }
+    button.textContent = t('js.copied');
+    button.classList.add('is-copied');
+    if (status) status.textContent = t('js.copiedStatus');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = label;
+      button.classList.remove('is-copied');
+      if (status) status.textContent = '';
+    }, 2200);
+  });
+}
 
 function initCvDialog() {
   const dialog = document.getElementById('cv-dialog');
@@ -96,6 +122,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initProjectTerminal();
   initCardLighting();
   initCvDialog();
+  initCopyEmail();
   const projects = document.querySelectorAll('#projects .project-card[id]');
   initProjectCarousel(document.querySelector('[data-project-carousel]'), projects);
   initProjectShowcases(projects);

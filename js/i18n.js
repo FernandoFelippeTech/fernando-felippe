@@ -21,6 +21,8 @@ const STRINGS = {
     'js.usedIn': 'Usado em {projects}',
     'js.usedInLabel': '{skill}: usado em {projects}. Ver projetos',
     'js.and': ' e ',
+    'js.copied': 'Copiado',
+    'js.copiedStatus': 'E-mail copiado.',
   },
   en: {
     'js.carousel': 'carousel',
@@ -38,6 +40,8 @@ const STRINGS = {
     'js.usedIn': 'Used in {projects}',
     'js.usedInLabel': '{skill}: used in {projects}. See projects',
     'js.and': ' and ',
+    'js.copied': 'Copied',
+    'js.copiedStatus': 'E-mail copied.',
 
     'meta.title': 'Fernando Felippe | Developer',
     'meta.description': 'Portfolio of Fernando Felippe, a software developer focused on Artificial Intelligence engineering, LLMs, RAG, agents, APIs and data.',
@@ -160,6 +164,8 @@ const STRINGS = {
     'contact.heading': 'Shall we build <span class="heading-accent">something intelligent?</span>',
     'contact.text': 'If there is a real problem, an idea or a system that can evolve with software and AI, let’s talk.',
     'contact.email': 'Send an e-mail',
+    'contact.emailShort': 'E-mail',
+    'contact.copy': 'Copy',
 
     'footer.role': 'Developer',
     'footer.rights': '© 2026 Fernando Felippe. All rights reserved.',

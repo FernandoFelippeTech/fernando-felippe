@@ -110,7 +110,7 @@ main > section:not(#hero) {
 .has-fine-pointer .system-card:hover::after { opacity: 1; }
 
 /* ------------------------------------------------------------------
-   Buttons: a light sweep, plus magnetic movement on fine pointers
+   Buttons: a light sweep on fine pointers
    ------------------------------------------------------------------ */
 .button { position: relative; overflow: hidden; isolation: isolate; }
 .button::after {
@@ -127,45 +127,6 @@ main > section:not(#hero) {
   .button::after { transition: translate 750ms cubic-bezier(.22, 1, .36, 1); }
   .button:hover::after { translate: 120% 0; }
 }
-.has-fine-pointer [data-magnetic] {
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease, translate 260ms cubic-bezier(.22, 1, .36, 1);
-}
-
-/* ------------------------------------------------------------------
-   Cursor ring (fine pointers only, created by js/effects.js)
-   ------------------------------------------------------------------ */
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9000;
-  width: 2.3rem;
-  height: 2.3rem;
-  margin: -1.15rem 0 0 -1.15rem;
-  border: 1px solid rgba(245, 166, 35, .5);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 220ms ease, scale 320ms cubic-bezier(.22, 1, .36, 1), background 220ms ease, border-color 220ms ease;
-}
-.cursor-ring::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  margin: -2px 0 0 -2px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  content: "";
-  transition: opacity 200ms ease;
-}
-.cursor-ring.is-visible { opacity: 1; }
-.cursor-ring.is-hovering { scale: 1.65; border-color: var(--color-accent); background: rgba(245, 166, 35, .07); }
-.cursor-ring.is-hovering::after { opacity: 0; }
-.cursor-ring.is-pressed { scale: .78; }
-html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
-
 /* ------------------------------------------------------------------
    Technology marquee between the hero and the about section
    ------------------------------------------------------------------ */
@@ -213,7 +174,7 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
   justify-items: center;
   gap: .55rem;
   color: var(--color-text-muted);
-  font: .66rem var(--font-mono);
+  font: .75rem var(--font-mono);
   letter-spacing: .22em;
   translate: -50% 0;
   transition: color 200ms ease;
@@ -241,7 +202,9 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
   translate: 0 -50%;
 }
 @media (min-width: 1380px) { .section-rail { display: grid; } }
-.rail-counter { color: var(--color-text-muted); font: .66rem var(--font-mono); letter-spacing: .12em; }
+.section-rail { transition: opacity 320ms ease, visibility 320ms; }
+.section-rail.is-at-top { opacity: 0; visibility: hidden; pointer-events: none; }
+.rail-counter { color: var(--color-text-muted); font: .75rem var(--font-mono); letter-spacing: .12em; }
 .rail-ticks { display: grid; justify-items: end; gap: .7rem; }
 .rail-tick {
   position: relative;
@@ -261,7 +224,7 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
   border: 1px solid var(--color-line);
   color: var(--color-text-muted);
   background: rgba(8, 9, 11, .9);
-  font: .66rem var(--font-mono);
+  font: .75rem var(--font-mono);
   letter-spacing: .08em;
   white-space: nowrap;
   content: attr(data-label);
@@ -288,7 +251,7 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
   padding: 0 .35rem;
   color: var(--color-text-muted);
   background: none;
-  font: 500 .72rem var(--font-mono);
+  font: 500 .75rem var(--font-mono);
   letter-spacing: .08em;
   cursor: pointer;
   transition: color 180ms ease;
@@ -315,11 +278,13 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
 /* ------------------------------------------------------------------
    Skills linked to projects (js/skill-links.js)
    ------------------------------------------------------------------ */
-.skill-group li.has-project { position: relative; border-color: rgba(245, 166, 35, .32); transition: border-color 180ms ease, color 180ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1); }
+/* Borders stay neutral; amber marks only the slash of chips that lead to a project, and hover. */
+.skill-group li.has-project { position: relative; transition: border-color 180ms ease, color 180ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1); }
 .skill-chip { padding: 0; color: inherit; background: none; font: inherit; cursor: pointer; }
 .skill-chip::after { position: absolute; inset: 0; content: ""; }
 .skill-chip:focus-visible { outline: none; }
 .skill-group li.has-project:has(.skill-chip:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.skill-group li.has-project::before { color: var(--color-accent); }
 .skill-group li.has-project:hover { border-color: var(--color-accent); color: var(--color-text); }
 .skill-group li.has-project::after {
   position: absolute;
@@ -330,7 +295,7 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
   border: 1px solid rgba(245, 166, 35, .45);
   color: var(--color-accent);
   background: rgba(8, 9, 11, .96);
-  font: .66rem var(--font-mono);
+  font: .75rem var(--font-mono);
   white-space: nowrap;
   content: attr(data-used);
   opacity: 0;
@@ -354,7 +319,7 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
   gap: .7rem;
   margin-top: .4rem;
   color: var(--color-accent);
-  font: 500 .74rem var(--font-mono);
+  font: 500 .75rem var(--font-mono);
   letter-spacing: .1em;
   text-transform: uppercase;
   list-style: none;
@@ -380,7 +345,7 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
   gap: clamp(1.25rem, 3vw, 2.5rem);
   padding-block: 1.2rem .4rem;
 }
-.detail-block h4 { margin-bottom: .85rem; color: var(--color-accent); font: 500 .7rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.detail-block h4 { margin-bottom: .85rem; color: var(--color-accent); font: 500 .75rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
 .detail-block p { color: var(--color-text-muted); font-size: .92rem; line-height: 1.6; }
 .detail-list { display: grid; gap: .7rem; }
 .detail-list li { position: relative; padding-left: 1.1rem; color: #c7c5c0; font-size: .88rem; line-height: 1.55; }
@@ -403,8 +368,8 @@ html:has(.cv-dialog[open]) .cursor-ring { opacity: 0; }
 }
 .flow-steps li:last-child::before { background: var(--color-accent); }
 .flow-steps strong { font-size: .95rem; font-weight: 500; line-height: 1.35; }
-.flow-steps strong::before { margin-right: .5rem; color: var(--color-text-muted); font: .66rem var(--font-mono); content: counter(step, decimal-leading-zero); }
-.flow-steps span { color: var(--color-text-muted); font: .72rem/1.5 var(--font-mono); }
+.flow-steps strong::before { margin-right: .5rem; color: var(--color-text-muted); font: .75rem var(--font-mono); content: counter(step, decimal-leading-zero); }
+.flow-steps span { color: var(--color-text-muted); font: .75rem/1.5 var(--font-mono); }
 @media (prefers-reduced-motion: no-preference) {
   .project-details[open] .detail-block { animation: detail-in 620ms cubic-bezier(.16, 1, .3, 1) backwards; }
   .project-details[open] .detail-block:nth-child(2) { animation-delay: 90ms; }

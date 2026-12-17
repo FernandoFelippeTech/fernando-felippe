@@ -202,6 +202,12 @@ html.tab-hidden main > section { --scene-play: paused; }
   .signature-emblem { width: min(76vw, 18rem); }
   .contact-signature .social-actions { width: min(100%, 18rem); }
 }
+/* With visible labels, phones get a 2 × 2 dock: icon and name side by side. */
+@media (max-width: 480px) {
+  .contact-signature .social-actions { width: min(100%, 22rem); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .contact-signature .social-actions a { display: flex; min-height: 56px; align-items: center; justify-content: center; gap: .6rem; }
+  .contact-signature .social-actions svg { width: 1.4rem; height: 1.4rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   [data-reveal], .reveal-enabled [data-reveal], .reveal-enabled [data-reveal].is-visible {
     animation: none; transition: none; opacity: 1; transform: none;

@@ -1,8 +1,6 @@
 // Progressive visual effects. Everything here is decorative: the page reads the same
 // without JavaScript, and screen readers always get the original text.
 const GLYPHS = '01<>/_#*+=[]{}';
-const INTERACTIVE = 'a, button, [role="button"], .system-card, .showcase-toggle';
-const MAGNETIC = '.button, .cv-link, .social-actions a, .featured-nav, .footer-social a';
 
 const prefersReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -110,71 +108,31 @@ export function initIconTrace() {
   });
 }
 
+// The ambient amber light follows the mouse slowly; the system cursor is left untouched.
 export function initPointerEffects() {
   if (prefersReduced() || !finePointer()) return;
   const root = document.documentElement;
   root.classList.add('has-fine-pointer');
 
-  const ring = document.createElement('div');
-  ring.className = 'cursor-ring';
-  ring.setAttribute('aria-hidden', 'true');
-  document.body.append(ring);
-
   const target = { x: innerWidth / 2, y: innerHeight * .35 };
-  const ringPos = { ...target };
   const glow = { ...target };
   let frame;
-  let visible = false;
 
   const tick = () => {
-    ringPos.x += (target.x - ringPos.x) * .22;
-    ringPos.y += (target.y - ringPos.y) * .22;
     glow.x += (target.x - glow.x) * .06;
     glow.y += (target.y - glow.y) * .06;
-    ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`;
     root.style.setProperty('--glow-x', `${glow.x.toFixed(1)}px`);
     root.style.setProperty('--glow-y', `${glow.y.toFixed(1)}px`);
     const settled = Math.abs(target.x - glow.x) + Math.abs(target.y - glow.y) < .5;
     frame = settled ? undefined : requestAnimationFrame(tick);
   };
-  const schedule = () => { frame ??= requestAnimationFrame(tick); };
 
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     target.x = event.clientX;
     target.y = event.clientY;
-    if (!visible) {
-      visible = true;
-      ring.classList.add('is-visible');
-    }
-    ring.classList.toggle('is-hovering', !!event.target.closest?.(INTERACTIVE));
-    schedule();
+    frame ??= requestAnimationFrame(tick);
   }, { passive: true });
-  document.addEventListener('pointerout', (event) => {
-    if (event.relatedTarget) return;
-    visible = false;
-    ring.classList.remove('is-visible');
-  });
-  addEventListener('pointerdown', () => ring.classList.add('is-pressed'));
-  addEventListener('pointerup', () => ring.classList.remove('is-pressed'));
-
-  // Magnetic actions lean towards the cursor; `translate` composes with existing transforms.
-  const bind = (element) => {
-    if (element.dataset.magnetic) return;
-    element.dataset.magnetic = 'true';
-    element.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      const box = element.getBoundingClientRect();
-      const dx = event.clientX - (box.left + box.width / 2);
-      const dy = event.clientY - (box.top + box.height / 2);
-      element.style.translate = `${(dx * .22).toFixed(1)}px ${(dy * .32).toFixed(1)}px`;
-    });
-    element.addEventListener('pointerleave', () => { element.style.translate = ''; });
-  };
-  document.querySelectorAll(MAGNETIC).forEach(bind);
-  // The carousel arrows are created by another module; pick them up once they exist.
-  new MutationObserver(() => document.querySelectorAll(MAGNETIC).forEach(bind))
-    .observe(document.querySelector('[data-project-carousel]') ?? document.body, { childList: true, subtree: true });
 }
 
 export function initSectionRail() {
@@ -182,7 +140,8 @@ export function initSectionRail() {
   if (!sections.length || typeof IntersectionObserver !== 'function') return;
 
   const rail = document.createElement('div');
-  rail.className = 'section-rail';
+  // Starts hidden: in the hero it would sit next to the carousel arrows.
+  rail.className = 'section-rail is-at-top';
   rail.setAttribute('aria-hidden', 'true');
   const counter = document.createElement('span');
   counter.className = 'rail-counter';
@@ -206,6 +165,7 @@ export function initSectionRail() {
     let best = 0;
     sections.forEach((section, index) => { if (ratios.get(section) > ratios.get(sections[best])) best = index; });
     ticks.forEach((tick, index) => tick.classList.toggle('is-active', index === best));
+    rail.classList.toggle('is-at-top', best === 0);
     counter.textContent = `${String(best + 1).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')}`;
   }, { rootMargin: '-35% 0px -35% 0px', threshold: [0, .01, .25, .5, .75, 1] });
   sections.forEach((section) => observer.observe(section));
